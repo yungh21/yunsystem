@@ -1,0 +1,2179 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고객의 가치를 창조하는 기업 | 윤시스템 (YUN SYSTEM)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pretendard & Noto Sans KR Web Fonts -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'Noto Sans KR', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060D1A',
+                            900: '#0B162C',
+                            800: '#132442',
+                            700: '#1E355E',
+                        },
+                        royal: {
+                            500: '#2563EB',
+                            600: '#1D4ED8',
+                            700: '#1E40AF',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#D97706',
+                            600: '#B45309',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(11, 22, 44, 0.08)',
+                        'glow': '0 0 25px rgba(37, 99, 235, 0.28)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+            overflow-x: hidden;
+        }
+        .hero-bg-pattern {
+            background-color: #0B162C;
+            background-image: 
+                radial-gradient(at 85% 15%, rgba(37, 99, 235, 0.24) 0px, transparent 50%),
+                radial-gradient(at 15% 85%, rgba(217, 119, 6, 0.16) 0px, transparent 50%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float 6s ease-in-out 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-royal-600 selection:text-white">
+
+    <!-- 1. 상단 네비게이션 바 (Sticky Header) -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-navy-900/95 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- 브랜드 로고 (YUN SYSTEM) -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-royal-500 to-royal-700 flex items-center justify-center text-white shadow-lg group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 5l8 7 8-7M12 12v8M5 19h14" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-white font-extrabold text-xl tracking-tight leading-none">윤시스템</span>
+                            <span class="hidden xl:inline-block text-[11px] font-medium text-slate-300 border-l border-white/20 pl-2">고객의 가치를 창조하는 기업</span>
+                        </div>
+                        <span class="text-gold-400 text-[10px] font-bold tracking-[0.24em] mt-1">YUN SYSTEM</span>
+                    </div>
+                </a>
+
+                <!-- 데스크톱 메뉴 -->
+                <nav class="hidden lg:flex items-center space-x-7">
+                    <a href="#leader" class="text-slate-300 hover:text-white text-sm font-medium transition-colors">대표 프로파일</a>
+                    <a href="#business" class="text-slate-300 hover:text-white text-sm font-medium transition-colors">4대 핵심사업</a>
+                    <a href="#simulator" class="text-slate-300 hover:text-white text-sm font-medium transition-colors">솔루션 가이드</a>
+                    <a href="#trackrecord" class="text-slate-300 hover:text-white text-sm font-medium transition-colors">35년 트랙레코드</a>
+                    <a href="#portfolio" class="text-slate-300 hover:text-white text-sm font-medium transition-colors">웹 구축 포트폴리오</a>
+                    <a href="#process" class="text-slate-300 hover:text-white text-sm font-medium transition-colors">프로세스</a>
+                </nav>
+
+                <!-- CTA 버튼 & 모바일 메뉴 토글 -->
+                <div class="flex items-center space-x-3">
+                    <a href="#contact" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-royal-600 to-royal-500 hover:from-royal-500 hover:to-royal-400 text-white text-sm font-semibold shadow-glow transition-all transform hover:-translate-y-0.5">
+                        <span>프로젝트 상담 신청</span>
+                        <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="메뉴 열기" class="lg:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 모바일 드롭다운 메뉴 -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy-900 border-t border-white/10 px-4 pt-3 pb-6 space-y-1.5 shadow-2xl">
+            <a href="#leader" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5 hover:text-white font-medium">대표 프로파일 (35년 경력)</a>
+            <a href="#business" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5 hover:text-white font-medium">4대 핵심사업영역</a>
+            <a href="#simulator" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5 hover:text-white font-medium">솔루션 시뮬레이터</a>
+            <a href="#trackrecord" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5 hover:text-white font-medium">주요 경력 & 트랙레코드</a>
+            <a href="#portfolio" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5 hover:text-white font-medium">기업 홈페이지 구축 실적</a>
+            <a href="#process" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5 hover:text-white font-medium">컨설팅 프로세스</a>
+            <div class="pt-2">
+                <a href="#contact" class="mobile-link block w-full text-center px-5 py-3 rounded-xl bg-royal-600 text-white font-semibold shadow-lg">
+                    무료 컨설팅 상담 신청
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. 히어로 섹션 (Hero Section) -->
+    <section class="hero-bg-pattern relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- 좌측 카피라이팅 -->
+                <div class="lg:col-span-7 text-left space-y-6">
+                    <div class="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                        <span class="text-xs sm:text-sm font-bold text-gold-300 tracking-wide">고객의 가치를 창조하는 기업, YUN SYSTEM</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.22] tracking-tight">
+                        고객의 가치를 창조하는 기업,<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-gold-400">35년 IT 통찰과 AI 기술로</span><br>
+                        비즈니스 성장을 완성합니다
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl font-normal">
+                        단순한 시스템 구축을 넘어 고객의 실질적인 비용 절감·업무 자동화·매출 성장을 실현합니다. IT 종합 컨설팅(ERP·SCM·클라우드)부터 사내 RAG 기반 <strong>e-GPT AI</strong>, <strong>부동산자산관리(ezREMS)</strong>, <strong>기업 홈페이지·브랜드 동영상 제작</strong>까지 고객 가치 창조의 전 과정을 함께합니다.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-3">
+                        <a href="#contact" class="inline-flex items-center justify-center px-7 py-4 rounded-xl bg-royal-600 hover:bg-royal-500 text-white font-bold text-base shadow-glow transition-all transform hover:-translate-y-0.5">
+                            <span>대표 컨설턴트 직접 상담</span>
+                            <i class="fa-solid fa-paper-plane ml-2.5 text-sm"></i>
+                        </a>
+                        <a href="#business" class="inline-flex items-center justify-center px-7 py-4 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold text-base backdrop-blur-sm transition-all">
+                            <span>4대 핵심 사업영역 보기</span>
+                            <i class="fa-solid fa-chevron-down ml-2.5 text-xs"></i>
+                        </a>
+                    </div>
+
+                    <!-- 핵심 실적 지표 요약 -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-xl">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">35<span class="text-lg text-gold-400 ml-0.5">년</span></p>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">IT·리테일·PM 총괄 경력</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-gold-400">국내최초</p>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">e-GPT AI · 다수 시스템 구축</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-blue-400">4-in-1</p>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">IT · AI · PMS · 웹구축 통합</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 우측 YUN-INTELLIGENCE 4대 모듈 대시보드 UI 카드 -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="bg-navy-800/90 backdrop-blur-xl border border-white/15 rounded-2xl p-6 shadow-2xl relative z-10">
+                            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-3 h-3 rounded-full bg-rose-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+                                    <div class="w-3 h-3 rounded-full bg-emerald-400"></div>
+                                    <span class="text-xs font-bold text-slate-300 ml-2 tracking-wider">YUN SYSTEM CORE SUITE</span>
+                                </div>
+                                <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">ENTERPRISE</span>
+                            </div>
+
+                            <!-- 4대 핵심 영역 상태 -->
+                            <div class="space-y-3 mt-4">
+                                <!-- 1. IT 종합 컨설팅 -->
+                                <div class="p-3 rounded-xl bg-navy-900/85 border border-white/10 flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-9 h-9 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-server"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-bold text-white">IT 종합 컨설팅 (ERP·SCM·AWS)</p>
+                                            <p class="text-[11px] text-slate-400">리테일·물류(WMS)·클라우드·CISO 보안</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-blue-400 bg-blue-500/10 px-2 py-1 rounded-md shrink-0">35년 노하우</span>
+                                </div>
+
+                                <!-- 2. 비즈니스 AI 컨설팅 -->
+                                <div class="p-3 rounded-xl bg-navy-900/85 border border-royal-500/30 flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-9 h-9 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-brain"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-bold text-white">비즈니스 AI (e-GPT · RAG · LLM)</p>
+                                            <p class="text-[11px] text-slate-400">사내 VectorDB · 지능형 상담 · RPA 연동</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-indigo-300 bg-indigo-500/15 px-2 py-1 rounded-md shrink-0">업계최초 실적</span>
+                                </div>
+
+                                <!-- 3. 부동산자산관리 & PMS -->
+                                <div class="p-3 rounded-xl bg-navy-900/85 border border-gold-500/30 flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-9 h-9 rounded-lg bg-amber-500/20 text-gold-400 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-building-shield"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-bold text-white">부동산자산관리(PM) & PMS</p>
+                                            <p class="text-[11px] text-slate-400">임대계약·청구수납·주차관리 통합 자동화</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-gold-400 bg-amber-500/10 px-2 py-1 rounded-md shrink-0">자격·실무겸비</span>
+                                </div>
+
+                                <!-- 4. 기업 홈페이지 구축 -->
+                                <div class="p-3 rounded-xl bg-navy-900/85 border border-emerald-500/30 flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-laptop-code"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-bold text-white">기업 홈페이지 & 웹 포털 구축</p>
+                                            <p class="text-[11px] text-slate-400">반응형 B2B 기업웹 · 모바일 명함 · 유지보수</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-emerald-300 bg-emerald-500/10 px-2 py-1 rounded-md shrink-0">다수 구축완료</span>
+                                </div>
+                            </div>
+
+                            <!-- 하단 요약 -->
+                            <div class="mt-4 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+                                <span><i class="fa-solid fa-gem text-gold-400 mr-1.5"></i>고객의 가치를 창조하는 기업</span>
+                                <span class="text-white font-bold">정보처리기사 · 부동산자산관리사</span>
+                            </div>
+                        </div>
+
+                        <!-- 플로팅 보조 뱃지 1 -->
+                        <div class="hidden sm:flex items-center space-x-3 bg-white text-navy-900 px-4 py-3 rounded-2xl shadow-xl border border-slate-100 absolute -bottom-5 -left-5 z-20 animate-float">
+                            <div class="w-9 h-9 rounded-xl bg-amber-100 text-gold-600 flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-extrabold text-navy-900">윤규환 총괄 대표 컨설턴트</p>
+                                <p class="text-[11px] text-slate-500">前 ㈜SYS리테일 지식정보센터 총괄</p>
+                            </div>
+                        </div>
+
+                        <!-- 플로팅 보조 뱃지 2 -->
+                        <div class="hidden sm:flex items-center space-x-2 bg-royal-600 text-white px-4 py-2 rounded-2xl shadow-xl absolute -top-4 -right-3 z-20 animate-float-delayed">
+                            <i class="fa-solid fa-wand-magic-sparkles text-gold-400 text-xs"></i>
+                            <span class="text-xs font-bold">YUN SYSTEM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2-1. 브랜드 비전 & 고객 가치 창조 배너 (Brand Philosophy Banner) -->
+    <section class="bg-gradient-to-r from-navy-950 via-navy-900 to-royal-900 border-y border-white/10 py-10 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-1.5">
+                    <span class="text-gold-400 text-xs font-extrabold tracking-widest uppercase">BRAND PHILOSOPHY · VALUE CREATION</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white">
+                        “고객의 가치를 창조하는 기업, <span class="text-gold-400">윤시스템(YUN SYSTEM)</span>”
+                    </h2>
+                    <p class="text-slate-300 text-xs sm:text-sm max-w-2xl">
+                        기술은 목적이 아니라 고객의 경쟁력을 높이는 수단입니다. 35년 엔터프라이즈 현장 경험으로 검증된 4대 핵심 가치를 약속합니다.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
+                    <div class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-center">
+                        <p class="text-gold-400 font-extrabold text-sm">비용 절감</p>
+                        <p class="text-[11px] text-slate-300 mt-0.5">클라우드·ERP 최적화</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-center">
+                        <p class="text-blue-300 font-extrabold text-sm">업무 자동화</p>
+                        <p class="text-[11px] text-slate-300 mt-0.5">e-GPT RAG · RPA</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-center">
+                        <p class="text-amber-300 font-extrabold text-sm">자산 수익 극대화</p>
+                        <p class="text-[11px] text-slate-300 mt-0.5">ezREMS · PM 전문관리</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-center">
+                        <p class="text-emerald-300 font-extrabold text-sm">브랜드 신뢰</p>
+                        <p class="text-[11px] text-slate-300 mt-0.5">기업웹 · 브랜드 동영상</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 대표 컨설턴트 프로파일 & 핵심 보유 자격/특허 (CEO & Principal Consultant Profile) -->
+    <section id="leader" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto fade-up">
+                <span class="text-royal-600 font-bold text-sm tracking-wider uppercase">PRINCIPAL CONSULTANT PROFILE</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2 tracking-tight">
+                    35년 현장 실무와 최신 AI 기술을 겸비한<br class="hidden sm:inline"> 검증된 리더십이 직접 함께합니다
+                </h2>
+                <p class="text-slate-600 text-base mt-3">
+                    대규모 유통·리테일 그룹의 정보전략 및 지식정보센터를 총괄하며 수많은 '국내 최초' 시스템을 성공시킨 전문가가 직접 진단하고 설계합니다.
+                </p>
+            </div>
+
+            <!-- 대표 프로파일 메인 카드 -->
+            <div class="mt-14 bg-slate-50 rounded-3xl border border-slate-200/90 p-6 sm:p-10 lg:p-12 shadow-soft fade-up">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    
+                    <!-- 좌측: 프로필 요약 및 직통 연락처 -->
+                    <div class="lg:col-span-4 bg-navy-900 text-white rounded-2xl p-7 shadow-xl space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-royal-500 to-royal-700 flex items-center justify-center text-white text-2xl font-extrabold shadow-lg shrink-0">
+                                윤
+                            </div>
+                            <div>
+                                <span class="text-gold-400 text-xs font-bold tracking-wider">YUN SYSTEM 대표</span>
+                                <h3 class="text-2xl font-extrabold text-white mt-0.5">윤 규 환 <span class="text-sm font-normal text-slate-300">GyuHwan Yun</span></h3>
+                                <p class="text-xs text-blue-300 mt-1">IT·AI 총괄 컨설턴트 / 부동산자산관리사</p>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-white/10 pt-5 space-y-3 text-sm">
+                            <div class="flex items-start space-x-3">
+                                <i class="fa-solid fa-briefcase text-gold-400 mt-1 w-4 text-center"></i>
+                                <div>
+                                    <p class="text-slate-400 text-xs">현직 및 주요 직책</p>
+                                    <p class="text-white font-semibold mt-0.5">YUN SYSTEM 총괄 대표 컨설턴트</p>
+                                    <p class="text-slate-300 text-xs mt-0.5">前 ㈜SYS리테일 지식정보센터 총괄</p>
+                                    <p class="text-slate-300 text-xs mt-0.5">前 ㈜SYS리테일 정보전략그룹 · ㈜SYS홀딩스</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3 pt-1">
+                                <i class="fa-solid fa-award text-gold-400 mt-1 w-4 text-center"></i>
+                                <div>
+                                    <p class="text-slate-400 text-xs">총 경력 기간</p>
+                                    <p class="text-white font-bold mt-0.5">35년 (1990.08 ~ 현재)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-navy-950/70 rounded-xl p-4 border border-white/10 space-y-2.5 text-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-400"><i class="fa-solid fa-phone text-royal-400 mr-2"></i>직통 연락처</span>
+                                <a href="tel:010-3799-7948" class="text-white font-bold hover:text-gold-400 transition-colors">010-3799-7948</a>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-400"><i class="fa-solid fa-envelope text-royal-400 mr-2"></i>이메일</span>
+                                <a href="mailto:yungh07@naver.com" class="text-white font-bold hover:text-gold-400 transition-colors">yungh07@naver.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 우측: 국가공인 자격, 지식재산권(특허), 핵심 전문역량 -->
+                    <div class="lg:col-span-8 space-y-7">
+                        <!-- 보유 자격 및 특허 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- 국가공인 자격사항 -->
+                            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+                                <h4 class="text-base font-extrabold text-navy-900 flex items-center mb-4">
+                                    <span class="w-8 h-8 rounded-lg bg-royal-50 text-royal-600 flex items-center justify-center mr-2.5 text-sm">
+                                        <i class="fa-solid fa-id-card-clip"></i>
+                                    </span>
+                                    보유 전문 자격사항
+                                </h4>
+                                <ul class="space-y-2.5 text-sm">
+                                    <li class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50">
+                                        <span class="font-bold text-navy-900">정보처리기사</span>
+                                        <span class="text-xs text-slate-500">한국산업인력공단</span>
+                                    </li>
+                                    <li class="flex items-center justify-between p-2.5 rounded-lg bg-amber-50/70 border border-amber-200/50">
+                                        <span class="font-bold text-navy-900">부동산 자산관리사</span>
+                                        <span class="text-xs text-gold-600 font-semibold">PM 전문가 자격</span>
+                                    </li>
+                                    <li class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50">
+                                        <span class="font-bold text-navy-900">교원자격증</span>
+                                        <span class="text-xs text-slate-500">문교부장관</span>
+                                    </li>
+                                    <li class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50">
+                                        <span class="font-bold text-navy-900">학교 안전지도사</span>
+                                        <span class="text-xs text-slate-500">안전관리 전문</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- 특허 등록 및 출원 실적 -->
+                            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+                                <h4 class="text-base font-extrabold text-navy-900 flex items-center mb-4">
+                                    <span class="w-8 h-8 rounded-lg bg-amber-50 text-gold-600 flex items-center justify-center mr-2.5 text-sm">
+                                        <i class="fa-solid fa-lightbulb"></i>
+                                    </span>
+                                    지식재산권 (특허 등록 · 출원)
+                                </h4>
+                                <div class="space-y-3.5 text-sm">
+                                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                                        <span class="inline-block px-2 py-0.5 rounded bg-royal-600 text-white text-[11px] font-bold mb-1.5">특허청 등록 특허</span>
+                                        <p class="font-bold text-navy-900 leading-snug">
+                                            실측기반의 메타버스 가상 주거공간에서의 상품서비스 제공장치
+                                        </p>
+                                    </div>
+                                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                                        <span class="inline-block px-2 py-0.5 rounded bg-gold-500 text-white text-[11px] font-bold mb-1.5">특허 출원심사 (2023)</span>
+                                        <p class="font-bold text-navy-900 leading-snug">
+                                            생성형 AI를 이용한 지능형 판매상담 서비스 제공 시스템
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 도메인별 상세 역량 태그 -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+                            <h4 class="text-base font-extrabold text-navy-900 mb-3.5 flex items-center">
+                                <i class="fa-solid fa-cubes text-royal-600 mr-2.5"></i>
+                                35년 축적된 5대 도메인 전문 아키텍처 역량
+                            </h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                    <p class="font-extrabold text-royal-700 mb-1">① AI · e-GPT 부문</p>
+                                    <p class="text-slate-600 leading-relaxed">LangChain · VectorDB 기반 RAG 구축, LLM · 이미지 딥러닝, 현장 마케팅·상담 AI 응용</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                    <p class="font-extrabold text-royal-700 mb-1">② 리테일 · ERP 부문</p>
+                                    <p class="text-slate-600 leading-relaxed">기준정보 표준화, 인사급여·회계재무 ERP, 판매·CRM, 하이브리드 키오스크·ESL·RPA</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                    <p class="font-extrabold text-royal-700 mb-1">③ 커머스 · 로지텍 부문</p>
+                                    <p class="text-slate-600 leading-relaxed">자사몰·입점관리, CTI 고객센터, 제조사(삼성·LG) 물동연동 SCM, WMS · 3PL 배송</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                    <p class="font-extrabold text-gold-600 mb-1">④ 부동산 PM · 임대관리</p>
+                                    <p class="text-slate-600 leading-relaxed">입점사 임대계약 관리, 월 임대료·관리비·주차료 자동 청구/수납 시스템 개발 및 운영</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                    <p class="font-extrabold text-navy-800 mb-1">⑤ 인프라 · 클라우드 · CISO</p>
+                                    <p class="text-slate-600 leading-relaxed">전국 지점망 N/W 설계, IDC 이전 및 AWS 클라우드 이관, 정보보안 CISO 총괄</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                    <p class="font-extrabold text-emerald-700 mb-1">⑥ 기업 웹 · 모바일 구축</p>
+                                    <p class="text-slate-600 leading-relaxed">B2B 기업·제조·건설·서비스 공식 홈페이지, 모바일 명함 및 브랜드 동영상 구축</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 4대 핵심 사업 영역 (4 Core Business Areas) -->
+    <section id="business" class="py-20 lg:py-28 bg-slate-100/80 border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 fade-up">
+                <div>
+                    <span class="text-royal-600 font-bold text-sm tracking-wider uppercase">CORE BUSINESS AREAS</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2 tracking-tight">
+                        YUN SYSTEM 4대 핵심 사업 영역
+                    </h2>
+                </div>
+                <p class="text-slate-600 text-sm sm:text-base max-w-md mt-4 md:mt-0">
+                    IT 종합 컨설팅부터 비즈니스 AI, 부동산 임대관리시스템(PMS), 기업 홈페이지 구축까지 실전 검증된 솔루션을 제공합니다.
+                </p>
+            </div>
+
+            <!-- 4대 사업 영역 2x2 그리드 (모바일 1열, 태블릿/데스크톱 2열) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- 영역 1: IT 종합 컨설팅 -->
+                <div class="fade-up bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-soft flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300">
+                    <div>
+                        <div class="bg-navy-900 p-7 text-white relative overflow-hidden">
+                            <div class="absolute right-5 top-5 text-white/10 text-6xl">
+                                <i class="fa-solid fa-network-wired"></i>
+                            </div>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-blue-500/20 text-blue-300 text-xs font-bold mb-2.5">BUSINESS 01</span>
+                            <h3 class="text-2xl font-extrabold">IT 종합 컨설팅</h3>
+                            <p class="text-slate-300 text-xs mt-1 tracking-wide">Enterprise ERP · SCM/WMS · Cloud · CISO Security</p>
+                        </div>
+                        <div class="p-7 space-y-4">
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                35년간 엔터프라이즈 리테일·물류·제조 현장에서 검증된 아키텍처 역량으로 기업의 전사 IT 인프라를 진단하고 최적의 정보화 전략(ISP)과 시스템 통합을 수행합니다.
+                            </p>
+                            <ul class="space-y-3 pt-1">
+                                <li class="flex items-start space-x-3">
+                                    <i class="fa-solid fa-circle-check text-royal-600 mt-1 text-sm"></i>
+                                    <span class="text-sm text-slate-700 font-medium">인사·급여·회계·재무 ERP 및 전자결재·그룹웨어 통합 기획/구축</span>
+                                </li>
+                                <li class="flex items-start space-x-3">
+                                    <i class="fa-solid fa-circle-check text-royal-600 mt-1 text-sm"></i>
+                                    <span class="text-sm text-slate-700 font-medium">리테일·커머스(자사몰·키오스크·ESL) 및 물류 SCM·WMS·3PL 시스템 연동</span>
+                                </li>
+                                <li class="flex items-start space-x-3">
+                                    <i class="fa-solid fa-circle-check text-royal-600 mt-1 text-sm"></i>
+                                    <span class="text-sm text-slate-700 font-medium">전국 지점망 네트워크 설계, AWS 클라우드 이관 및 정보보안(CISO) 체계 수립</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="px-7 pb-7 pt-2">
+                        <button onclick="selectSimulatorAndScroll('it')" class="w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-navy-900 text-navy-900 hover:text-white font-semibold text-sm transition-colors flex items-center justify-center space-x-2">
+                            <span>IT 종합 컨설팅 상세 가이드 & 기대효과</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 영역 2: 비즈니스 AI 컨설팅 -->
+                <div class="fade-up bg-white rounded-3xl overflow-hidden border-2 border-royal-500/40 shadow-soft flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300 relative">
+                    <div class="absolute top-4 right-4 z-10">
+                        <span class="px-2.5 py-1 rounded-full bg-royal-600 text-white text-[11px] font-bold shadow">e-GPT 실적</span>
+                    </div>
+                    <div>
+                        <div class="bg-gradient-to-br from-royal-700 to-navy-900 p-7 text-white relative overflow-hidden">
+                            <div class="absolute right-5 top-5 text-white/10 text-6xl">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-white/15 text-sky-200 text-xs font-bold mb-2.5">BUSINESS 02</span>
+                            <h3 class="text-2xl font-extrabold">비즈니스 AI 컨설팅</h3>
+                            <p class="text-blue-200 text-xs mt-1 tracking-wide">Enterprise e-GPT · RAG/VectorDB · LLM & RPA Automation</p>
+                        </div>
+                        <div class="p-7 space-y-4">
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                업계 최초 사내 지식정보 기반 <strong>'e-GPT AI 서비스'</strong> 구축 경험을 바탕으로, 기업의 상품·매뉴얼·문서 데이터를 VectorDB화하여 즉시 활용 가능한 실무 AI를 구축합니다.
+                            </p>
+                            <ul class="space-y-3 pt-1">
+                                <li class="flex items-start space-x-3">
+                                    <i class="fa-solid fa-circle-check text-royal-600 mt-1 text-sm"></i>
+                                    <span class="text-sm text-slate-700 font-medium">LangChain · VectorDB 기반 사내 지식정보 RAG 시스템 및 LLM 챗봇 풀스택 구축</span>
+                                </li>
+                                <li class="flex items-start space-x-3">
+                                    <i class="fa-solid fa-circle-check text-royal-600 mt-1 text-sm"></i>
+                                    <span class="text-sm text-slate-700 font-medium">생성형 AI 지능형 판매상담(특허출원), 이미지 딥러닝 및 현장 마케팅 AI 응용</span>
+                                </li>
+                                <li class="flex items-start space-x-3">
+                                    <i class="fa-solid fa-circle-check text-royal-600 mt-1 text-sm"></i>
+                                    <span class="text-sm text-slate-700 font-medium">기존 그룹웨어·모바일 App·RPA(AA)와 연동된 전사 AI 업무 자동화</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="px-7 pb-7 pt-2">
+                        <button onclick="selectSimulatorAndScroll('ai')" class="w-full py-3 px-4 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-semibold text-sm transition-colors flex items-center justify-center space-x-2 shadow-md">
+                            <span>비즈니스 AI 도입 상세 가이드 & 기대효과</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 영역 3: 부동산자산관리(PM) & 임대관리시스템(PMS) -->
+                <div class="fade-up bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-soft flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300">
+                    <div>
+                        <div class="bg-gradient-to-br from-navy-800 to-navy-950 p-7 text-white relative overflow-hidden">
+                            <div class="absolute right-5 top-5 text-gold-400/15 text-6xl">
+                                <i class="fa-solid fa-city"></i>
+                            </div>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-gold-500/20 text-gold-400 text-xs font-bold mb-2.5">BUSINESS 03</span>
+                            <h3 class="text-2xl font-extrabold">부동산자산관리 & 임대관리시스템(PMS)</h3>
+                            <p class="text-amber-200/80 text-xs mt-1 tracking-wide">Real Estate PM · ezREMS Smart Property Platform</p>
+                        </div>
+                        <div class="p-7 space-y-4">
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                <strong>부동산자산관리사</strong> 자격과 대형 상업시설 임대수익 관리시스템 개발·운영 실무, <strong>제온스(ezREMS)</strong> 플랫폼 역량을 결합해 임대관리 자동화와 자산가치 극대화를 구현합니다.
+                            </p>
+                            <ul class="space-y-3 pt-1">
+                                <li class="flex items-start space-x-3">
+                                    <i class="fa-solid fa-circle-check text-gold-500 mt-1 text-sm"></i>
+                                    <span class="text-sm text-slate-700 font-medium">부동산자산관리사(PM) 전문 진단 기반 수익률(NOI) 제고 및 공실 관리 컨설팅</span>
+                                </li>
+                                <li class="flex items-start space-x-3">
+                                    <i class="fa-solid fa-circle-check text-gold-500 mt-1 text-sm"></i>
+                                    <span class="text-sm text-slate-700 font-medium">빌딩·상가·오피스텔 임대차 계약관리 및 월 임대료·관리비·주차료 1초 실시간 자동 수납</span>
+                                </li>
+                                <li class="flex items-start space-x-3">
+                                    <i class="fa-solid fa-circle-check text-gold-500 mt-1 text-sm"></i>
+                                    <span class="text-sm text-slate-700 font-medium">ERP 회계 전표·세금계산서 자동 연동 및 공인 클라우드 보안 기반 무결점 자산관리</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="px-7 pb-7 pt-2">
+                        <button onclick="selectSimulatorAndScroll('pms')" class="w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-navy-900 text-navy-900 hover:text-white font-semibold text-sm transition-colors flex items-center justify-center space-x-2">
+                            <span>임대관리시스템(PMS) 상세 가이드 & 기대효과</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 영역 4: 기업 홈페이지 구축 (신규 추가) -->
+                <div class="fade-up bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-soft flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300 relative">
+                    <div class="absolute top-4 right-4 z-10">
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-bold shadow">다수 레퍼런스</span>
+                    </div>
+                    <div>
+                        <div class="bg-gradient-to-br from-slate-800 via-navy-900 to-royal-900 p-7 text-white relative overflow-hidden">
+                            <div class="absolute right-5 top-5 text-emerald-400/15 text-6xl">
+                                <i class="fa-solid fa-laptop-code"></i>
+                            </div>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold mb-2.5">BUSINESS 04</span>
+                            <h3 class="text-2xl font-extrabold">기업 홈페이지 & 디지털 웹 구축</h3>
+                            <p class="text-emerald-200/80 text-xs mt-1 tracking-wide">Corporate Website · Mobile Business Card · Brand Video</p>
+                        </div>
+                        <div class="p-7 space-y-4">
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                기업의 신뢰도와 브랜드 가치를 높이는 반응형 공식 홈페이지부터 B2B 제품 카탈로그, 모바일 디지털 명함, 기업 브랜드 홍보 동영상까지 합리적이고 신속하게 구축합니다.
+                            </p>
+                            <ul class="space-y-3 pt-1">
+                                <li class="flex items-start space-x-3">
+                                    <i class="fa-solid fa-circle-check text-emerald-600 mt-1 text-sm"></i>
+                                    <span class="text-sm text-slate-700 font-medium">PC·태블릿·모바일 완벽 대응 반응형 기업 공식 홈페이지 구축</span>
+                                </li>
+                                <li class="flex items-start space-x-3">
+                                    <i class="fa-solid fa-circle-check text-emerald-600 mt-1 text-sm"></i>
+                                    <span class="text-sm text-slate-700 font-medium">임직원 디지털 모바일 명함, 기업 브랜드 홍보 동영상 및 온라인 상담 연동</span>
+                                </li>
+                                <li class="flex items-start space-x-3">
+                                    <i class="fa-solid fa-circle-check text-emerald-600 mt-1 text-sm"></i>
+                                    <span class="text-sm text-slate-700 font-medium">검색엔진 최적화(SEO), 클라우드 호스팅·SSL 보안 인증 및 안정적 유지보수</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="px-7 pb-7 pt-2">
+                        <button onclick="selectSimulatorAndScroll('web')" class="w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-navy-900 text-navy-900 hover:text-white font-semibold text-sm transition-colors flex items-center justify-center space-x-2">
+                            <span>기업 홈페이지 구축 가이드 & 포트폴리오</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 인터랙티브 컨설팅 솔루션 시뮬레이터 (4개 탭 지원) -->
+    <section id="simulator" class="py-20 lg:py-28 bg-navy-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#2563EB 1px, transparent 1px); background-size: 32px 32px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto fade-up">
+                <span class="text-gold-400 font-bold text-sm tracking-wider uppercase">INTERACTIVE CONSULTING GUIDE</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 tracking-tight">
+                    4대 영역 맞춤형 컨설팅 & 구축 가이드 시뮬레이터
+                </h2>
+                <p class="text-slate-300 text-base mt-3">
+                    도입을 검토 중인 분야를 선택하시면 YUN SYSTEM의 표준 수행 기간, 핵심 산출물, 실제 구축 레퍼런스 및 기대 효과 지표를 바로 확인하실 수 있습니다.
+                </p>
+            </div>
+
+            <!-- 4대 분야 선택 탭 버튼 -->
+            <div class="flex flex-wrap justify-center gap-3 mt-10 fade-up" role="tablist">
+                <button id="tab-it" onclick="switchSimulator('it')" class="sim-tab active px-5 py-3.5 rounded-xl font-bold text-sm transition-all flex items-center space-x-2 bg-royal-600 text-white shadow-glow border border-royal-400">
+                    <i class="fa-solid fa-server"></i>
+                    <span>① IT 종합 컨설팅</span>
+                </button>
+                <button id="tab-ai" onclick="switchSimulator('ai')" class="sim-tab px-5 py-3.5 rounded-xl font-bold text-sm transition-all flex items-center space-x-2 bg-navy-800 text-slate-300 hover:text-white border border-white/10">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>② 비즈니스 AI 도입</span>
+                </button>
+                <button id="tab-pms" onclick="switchSimulator('pms')" class="sim-tab px-5 py-3.5 rounded-xl font-bold text-sm transition-all flex items-center space-x-2 bg-navy-800 text-slate-300 hover:text-white border border-white/10">
+                    <i class="fa-solid fa-building-check"></i>
+                    <span>③ 부동산 임대관리(PMS)</span>
+                </button>
+                <button id="tab-web" onclick="switchSimulator('web')" class="sim-tab px-5 py-3.5 rounded-xl font-bold text-sm transition-all flex items-center space-x-2 bg-navy-800 text-slate-300 hover:text-white border border-white/10">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <span>④ 기업 홈페이지 구축</span>
+                </button>
+            </div>
+
+            <!-- 동적 결과 대시보드 카드 -->
+            <div id="simulator-panel" class="mt-10 bg-navy-800/90 backdrop-blur-xl border border-white/15 rounded-3xl p-6 sm:p-10 shadow-2xl fade-up transition-all duration-300">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    
+                    <!-- 좌측: 솔루션 개요, 산출물, 실제 레퍼런스 -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <span id="sim-badge" class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold">ENTERPRISE IT ARCHITECTURE</span>
+                                <span id="sim-duration" class="text-xs font-semibold text-gold-400"><i class="fa-regular fa-clock mr-1"></i>표준 수행 기간: 4 ~ 8주</span>
+                            </div>
+                            <h3 id="sim-title" class="text-2xl sm:text-3xl font-extrabold text-white mt-3">
+                                전사 IT 인프라(ERP·SCM·클라우드) 고도화 컨설팅
+                            </h3>
+                            <p id="sim-desc" class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+                                기업의 기존 업무 시스템과 인프라를 정밀 진단하여 표준화된 기준정보, ERP·물류 연동, 클라우드 이관 및 정보보안 체계를 통합 설계합니다.
+                            </p>
+                        </div>
+
+                        <!-- 핵심 산출물 리스트 -->
+                        <div class="bg-navy-900/75 rounded-2xl p-5 border border-white/10">
+                            <h4 class="text-sm font-bold text-gold-400 mb-3 flex items-center">
+                                <i class="fa-solid fa-file-signature mr-2"></i> 주요 컨설팅 · 구축 핵심 산출물 (Deliverables)
+                            </h4>
+                            <div id="sim-deliverables" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-200">
+                                <!-- JS 동적 렌더링 -->
+                            </div>
+                        </div>
+
+                        <!-- 대표 수행 레퍼런스 바 -->
+                        <div class="bg-royal-950/60 rounded-xl px-4 py-3 border border-royal-500/25 flex items-start space-x-3">
+                            <i class="fa-solid fa-bookmark text-gold-400 mt-1 text-xs"></i>
+                            <div class="text-xs">
+                                <span class="text-gold-400 font-bold mr-1.5">주요 수행 실적:</span>
+                                <span id="sim-reference" class="text-slate-200 leading-relaxed"></span>
+                            </div>
+                        </div>
+
+                        <div class="pt-1 flex flex-wrap items-center justify-between gap-4">
+                            <p class="text-xs text-slate-400">* 프로젝트 규모 및 요구사항에 따라 맞춤형 일정·견적 제안이 가능합니다.</p>
+                            <a href="#contact" id="sim-cta" onclick="preselectInquiry('IT 종합 컨설팅')" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm transition-colors">
+                                <span>이 분야 맞춤 상담 신청</span>
+                                <i class="fa-solid fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 우측: 예상 효율 개선 지표 카드 3개 -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">EXPECTED PERFORMANCE METRICS (기대 개선 지표)</h4>
+                        <div id="sim-metrics" class="space-y-4">
+                            <!-- JS 동적 렌더링 -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 35년 주요 경력 및 트랙레코드 아카이브 (Career Timeline & Track Record) -->
+    <section id="trackrecord" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto fade-up">
+                <span class="text-royal-600 font-bold text-sm tracking-wider uppercase">35 YEARS TRACK RECORD</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2 tracking-tight">
+                    35년 주요 경력 및 핵심 프로젝트 실적
+                </h2>
+                <p class="text-slate-600 text-base mt-3">
+                    1990년부터 현재까지 국내 유통·리테일·물류·AI·부동산 시스템의 혁신을 선도하며 축적한 대표 컨설턴트의 주요 수행 이력입니다.
+                </p>
+            </div>
+
+            <!-- 4개 시기별 경력 카드 -->
+            <div class="mt-14 space-y-6">
+                
+                <!-- 시기 1: 2026.04 ~ 현재 -->
+                <div class="fade-up bg-gradient-to-r from-navy-900 to-navy-800 text-white rounded-3xl p-7 sm:p-8 shadow-soft border border-navy-700">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-white/10">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-gold-500 text-navy-950 text-xs font-extrabold mb-2">2026. 04 ~ 현재</span>
+                            <h3 class="text-xl sm:text-2xl font-extrabold">윤시스템(YUN SYSTEM) 대표 컨설턴트 · 비즈니스 AI & 기업 디지털 구축 총괄</h3>
+                        </div>
+                        <span class="text-xs text-blue-300 font-semibold bg-white/10 px-3.5 py-1.5 rounded-xl self-start lg:self-center">
+                            IT·AI·PM 자문 및 기업 홈페이지 구축 총괄
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-5 text-sm">
+                        <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+                            <p class="font-bold text-gold-400 mb-1.5"><i class="fa-solid fa-globe mr-2"></i>B2B 기업 홈페이지 · 모바일 명함 · 브랜드 동영상 구축</p>
+                            <p class="text-slate-300 text-xs leading-relaxed">㈜아준스틸, ㈜신진개발, ㈜에스엠피플스, ㈜청림글로비즈, ㈜대호크레인, 명품홈클리닝 등 기업 공식 웹사이트 구축 완료</p>
+                        </div>
+                        <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+                            <p class="font-bold text-blue-300 mb-1.5"><i class="fa-solid fa-handshake mr-2"></i>기업 IT·비즈니스 AI·부동산 자산관리 자문</p>
+                            <p class="text-slate-300 text-xs leading-relaxed">중견·중소기업 AI 도입 전략, 기존 시스템 고도화 자문 및 부동산 임대관리시스템(PMS) 컨설팅 수행</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 시기 2: 2024.01 ~ 2026.03 -->
+                <div class="fade-up bg-slate-50 rounded-3xl p-7 sm:p-8 border border-slate-200/90 shadow-soft">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-royal-600 text-white text-xs font-bold mb-2">2024. 01 ~ 2026. 03</span>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-navy-900">㈜SYS리테일 지식정보센터 총괄</h3>
+                        </div>
+                        <span class="text-xs text-royal-700 font-bold bg-royal-50 px-3.5 py-1.5 rounded-xl self-start lg:self-center">
+                            AI 전환(AX) · 스마트 키오스크 · 멤버십 App 총괄
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-5 text-sm">
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200/70">
+                            <span class="text-[11px] font-bold text-royal-600">업계 최초 구축</span>
+                            <h4 class="font-extrabold text-navy-900 mt-1 mb-2">e-GPT AI 서비스 풀스택 구축</h4>
+                            <p class="text-slate-600 text-xs leading-relaxed">상품·사내 지식정보 전처리 및 VectorDB 구축, LangChain 기반 RAG·LLM 연동, AWS EC2 백엔드 구축으로 전국 임직원 그룹웨어/App 서비스 제공</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200/70">
+                            <span class="text-[11px] font-bold text-royal-600">리테일 매장 혁신</span>
+                            <h4 class="font-extrabold text-navy-900 mt-1 mb-2">하이브리드 키오스크 시스템</h4>
+                            <p class="text-slate-600 text-xs leading-relaxed">상품 판매·결제, 실시간 재고 수불, 픽업/택배/설치배송, 멤버십 포인트, 카달로그 SPEC 및 ERP 회계 정산 통합 연동</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200/70">
+                            <span class="text-[11px] font-bold text-royal-600">O2O 고객경험</span>
+                            <h4 class="font-extrabold text-navy-900 mt-1 mb-2">멤버십 App 및 AI 챗봇 연동</h4>
+                            <p class="text-slate-600 text-xs leading-relaxed">멤버십 회원 전용 주문/배송 조회, 맞춤 상담 예약 및 e-GPT AI 챗봇 기반 A/S 정보 조회 서비스 구축</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 시기 3: 2006.09 ~ 2023.12 -->
+                <div class="fade-up bg-slate-50 rounded-3xl p-7 sm:p-8 border border-slate-200/90 shadow-soft">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-navy-800 text-white text-xs font-bold mb-2">2006. 09 ~ 2023. 12</span>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-navy-900">㈜SYS리테일 정보전략그룹</h3>
+                        </div>
+                        <span class="text-xs text-slate-700 font-bold bg-slate-200/70 px-3.5 py-1.5 rounded-xl self-start lg:self-center">
+                            전사 ERP · 핀테크 · 클라우드 이관 · SCM/WMS PM
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-5 text-xs">
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200/70">
+                            <p class="font-extrabold text-navy-900 mb-1.5">인사/급여 · 그룹웨어 · ERP</p>
+                            <p class="text-slate-600 leading-relaxed">MY 인사관리, 전자결재, 회계 ERP 및 원가관리 시스템 개발 PM/PL 및 운영 총괄</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200/70">
+                            <p class="font-extrabold text-navy-900 mb-1.5">리테일 · 핀테크 · O2O 최초 구축</p>
+                            <p class="text-slate-600 leading-relaxed">신용카드 현장 즉시발급(국내최초), 고효율 가전 환급연동, QUICK Pay, K사 알림톡·APP 무료문자</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200/70">
+                            <p class="font-extrabold text-navy-900 mb-1.5">커머스 · 물류 SCM/WMS</p>
+                            <p class="text-slate-600 leading-relaxed">자사몰 입점관리, 물류센터 WMS, 3PL 배송대행, SCM/PRM, 전자가격표(ESL), RPA(AA), CTI</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200/70">
+                            <p class="font-extrabold text-navy-900 mb-1.5">클라우드 · 인프라 고도화</p>
+                            <p class="text-slate-600 leading-relaxed">대규모 IDC 이전 프로젝트, AWS 클라우드 이관 프로젝트 및 전사 ERP Upgrade PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 시기 4: 1990.08 ~ 2006.08 -->
+                <div class="fade-up bg-slate-50 rounded-3xl p-7 sm:p-8 border border-slate-200/90 shadow-soft">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-slate-700 text-white text-xs font-bold mb-2">1990. 08 ~ 2006. 08</span>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-navy-900">㈜SYS홀딩스</h3>
+                        </div>
+                        <span class="text-xs text-slate-700 font-bold bg-slate-200/70 px-3.5 py-1.5 rounded-xl self-start lg:self-center">
+                            임대수익/부동산 관리 · 기간계 ERP · 전국 네트워크 구축
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-5 text-xs">
+                        <div class="bg-amber-50/70 rounded-2xl p-4 border border-amber-200/70">
+                            <p class="font-extrabold text-gold-700 mb-1.5">부동산 임대수익 관리시스템</p>
+                            <p class="text-slate-700 leading-relaxed">전자랜드 입점사 계약관리, 주차관리 및 월 임대료·관리비·주차료 자동 청구/수납 시스템 개발·운영</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200/70">
+                            <p class="font-extrabold text-navy-900 mb-1.5">국내최초 시네마·푸드코트 시스템</p>
+                            <p class="text-slate-600 leading-relaxed">멀티플렉스 영사관 멀티 영사 처리(국내최초), 영화 예약/발권, 푸드코트 코너별 주문 프린팅 망</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200/70">
+                            <p class="font-extrabold text-navy-900 mb-1.5">기간계 인사·급여·회계 & 프랜차이즈</p>
+                            <p class="text-slate-600 leading-relaxed">인사/급여/연말정산, 경리/회계 전표·결산(RPG/COBOL/CLP), 아이스크림 프랜차이즈 관리 구축</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200/70">
+                            <p class="font-extrabold text-navy-900 mb-1.5">아시아퍼시픽/업계최초 네트워크</p>
+                            <p class="text-slate-600 leading-relaxed">동축→UTP 케이블링 접속(아시아퍼시픽 최초), 전용회선→프레임릴레이 전환(업계최초), 그룹웨어 메일</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. 기업 홈페이지 구축 포트폴리오 (Enterprise Website Portfolio) -->
+    <section id="portfolio" class="py-20 lg:py-28 bg-slate-100/80 border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 fade-up">
+                <div>
+                    <span class="text-royal-600 font-bold text-sm tracking-wider uppercase">ENTERPRISE WEB PORTFOLIO</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2 tracking-tight">
+                        기업 홈페이지 구축 실적
+                    </h2>
+                </div>
+                <p class="text-slate-600 text-sm sm:text-base max-w-md mt-4 md:mt-0">
+                    제조·철강·건설·중장비·인재파견·유통·홈클리닝 등 다양한 산업군의 기업 공식 홈페이지를 성공적으로 구축했습니다. 각 배너를 클릭하시면 실제 구축 사이트로 이동합니다.
+                </p>
+            </div>
+
+            <!-- 6개 기업 홈페이지 구축 실적 배너 그리드 + 추가 특화 서비스 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 fade-up">
+                
+                <!-- 1. ㈜ 아준스틸 -->
+                <a href="https://ajunsteel.netlify.app" target="_blank" rel="noopener noreferrer" class="group block bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:border-royal-500 hover:shadow-md hover:-translate-y-1 transition-all">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-md bg-blue-50 text-royal-700 text-xs font-bold">철강 · 제조/유통</span>
+                        <span class="text-slate-400 group-hover:text-royal-600 transition-colors text-xs font-semibold flex items-center">
+                            <span>사이트 방문</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square ml-1.5"></i>
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy-900 group-hover:text-royal-600 transition-colors mt-3">㈜ 아준스틸</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">철강 전문기업 공식 웹사이트, 취급 강종 및 B2B 견적 문의 시스템 구축</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-medium text-royal-600">
+                        <span class="truncate">ajunsteel.netlify.app</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] group-hover:translate-x-0.5 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- 2. ㈜ 신진개발 -->
+                <a href="https://sinjindev.netlify.app" target="_blank" rel="noopener noreferrer" class="group block bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:border-royal-500 hover:shadow-md hover:-translate-y-1 transition-all">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-md bg-amber-50 text-gold-700 text-xs font-bold">건설 · 부동산개발</span>
+                        <span class="text-slate-400 group-hover:text-royal-600 transition-colors text-xs font-semibold flex items-center">
+                            <span>사이트 방문</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square ml-1.5"></i>
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy-900 group-hover:text-royal-600 transition-colors mt-3">㈜ 신진개발</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">기업 브랜드 소개, 주요 개발 사업 실적 아카이브 및 파트너십 포털 구축</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-medium text-royal-600">
+                        <span class="truncate">sinjindev.netlify.app</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] group-hover:translate-x-0.5 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- 3. ㈜ 에스엠피플스 -->
+                <a href="https://smpeoples.netlify.app" target="_blank" rel="noopener noreferrer" class="group block bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:border-royal-500 hover:shadow-md hover:-translate-y-1 transition-all">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold">HR · 인재파견/아웃소싱</span>
+                        <span class="text-slate-400 group-hover:text-royal-600 transition-colors text-xs font-semibold flex items-center">
+                            <span>사이트 방문</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square ml-1.5"></i>
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy-900 group-hover:text-royal-600 transition-colors mt-3">㈜ 에스엠피플스</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">인재 채용 및 기업 도급·파견 서비스 안내 반응형 공식 홈페이지 구축</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-medium text-royal-600">
+                        <span class="truncate">smpeoples.netlify.app</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] group-hover:translate-x-0.5 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- 4. ㈜ 청림글로비즈 -->
+                <a href="http://cheonglimglobiz.netlify.app" target="_blank" rel="noopener noreferrer" class="group block bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:border-royal-500 hover:shadow-md hover:-translate-y-1 transition-all">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-md bg-sky-50 text-sky-700 text-xs font-bold">글로벌 무역 · 유통</span>
+                        <span class="text-slate-400 group-hover:text-royal-600 transition-colors text-xs font-semibold flex items-center">
+                            <span>사이트 방문</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square ml-1.5"></i>
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy-900 group-hover:text-royal-600 transition-colors mt-3">㈜ 청림글로비즈</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">글로벌 비즈니스 영역 소개, 주력 상품 카탈로그 및 바이어 상담 채널 구축</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-medium text-royal-600">
+                        <span class="truncate">cheonglimglobiz.netlify.app</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] group-hover:translate-x-0.5 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- 5. ㈜ 대호크레인 -->
+                <a href="https://daehocrane.netlify.app" target="_blank" rel="noopener noreferrer" class="group block bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:border-royal-500 hover:shadow-md hover:-translate-y-1 transition-all">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-bold">중장비 · 산업기계</span>
+                        <span class="text-slate-400 group-hover:text-royal-600 transition-colors text-xs font-semibold flex items-center">
+                            <span>사이트 방문</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square ml-1.5"></i>
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy-900 group-hover:text-royal-600 transition-colors mt-3">㈜ 대호크레인</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">크레인 보유 장비 제원 안내, 현장 시공 포트폴리오 및 신속 배차 문의 웹 구축</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-medium text-royal-600">
+                        <span class="truncate">daehocrane.netlify.app</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] group-hover:translate-x-0.5 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- 6. 명품홈클리닝 -->
+                <a href="https://luxuryhomecleaning.netlify.app" target="_blank" rel="noopener noreferrer" class="group block bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:border-royal-500 hover:shadow-md hover:-translate-y-1 transition-all">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold">프리미엄 홈케어</span>
+                        <span class="text-slate-400 group-hover:text-royal-600 transition-colors text-xs font-semibold flex items-center">
+                            <span>사이트 방문</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square ml-1.5"></i>
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy-900 group-hover:text-royal-600 transition-colors mt-3">명품홈클리닝</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">프리미엄 주거·상업 공간 클리닝 서비스 안내 및 모바일 간편 견적 예약 웹 구축</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-medium text-royal-600">
+                        <span class="truncate">luxuryhomecleaning.netlify.app</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] group-hover:translate-x-0.5 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- 7. 추가 특화 서비스: 모바일 명함 및 브랜드 동영상 -->
+                <div class="sm:col-span-2 bg-navy-900 text-white rounded-2xl p-6 border border-navy-800 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-royal-600 text-white text-xs font-bold">추가 특화 서비스</span>
+                            <div class="flex items-center space-x-2 text-gold-400 text-sm">
+                                <i class="fa-solid fa-address-card"></i>
+                                <i class="fa-solid fa-film"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-white mt-3">모바일 명함 및 브랜드 동영상</h3>
+                        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">임직원 전용 디지털 모바일 명함 구축 및 기업 홍보·모션그래픽 브랜드 동영상 제작을 원스톱으로 지원합니다.</p>
+                    </div>
+                    <a href="#contact" onclick="preselectInquiry('기업 홈페이지 구축')" class="mt-4 inline-flex items-center text-xs font-bold text-gold-400 hover:text-gold-300">
+                        <span>홈페이지 · 모바일 명함 · 브랜드 동영상 제작 문의</span>
+                        <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 7-1. 브랜드 동영상 제작 실적 쇼케이스 (Brand Video Showcase) -->
+            <div class="mt-16 pt-14 border-t border-slate-200/90 fade-up">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+                    <div>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full bg-royal-600/10 text-royal-700 font-bold text-xs tracking-wider uppercase">
+                            <i class="fa-solid fa-clapperboard mr-1.5"></i> BRAND VIDEO PRODUCTION PORTFOLIO
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-2.5 tracking-tight">
+                            브랜드 동영상 제작 실적
+                        </h3>
+                    </div>
+                    <p class="text-slate-600 text-sm max-w-md mt-3 md:mt-0">
+                        기업의 핵심 경쟁력과 서비스 가치를 모바일 쇼츠·홍보 영상으로 집약하여 고객의 시선과 신뢰를 사로잡는 고밀도 모션 브랜드 동영상을 제작합니다.
+                    </p>
+                </div>
+
+                <!-- 2개 브랜드 동영상 카드 그리드 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    
+                    <!-- 브랜드 동영상 1: (주)아준스틸 -->
+                    <div class="bg-white rounded-3xl border border-slate-200/90 shadow-soft overflow-hidden flex flex-col sm:flex-row">
+                        <!-- 좌측 9:16 모바일 프리뷰 프레임 -->
+                        <div class="sm:w-56 bg-gradient-to-b from-[#061224] via-[#0A2240] to-[#081A33] p-5 text-white flex flex-col justify-between relative shrink-0 select-none">
+                            <div class="flex items-center justify-between text-[10px] text-slate-300">
+                                <span class="px-2 py-0.5 rounded bg-white/10 font-bold">9:16 SHORTS</span>
+                                <span class="text-sky-300 font-semibold">00:15</span>
+                            </div>
+
+                            <!-- 미니 모션 그래픽 비주얼 -->
+                            <div class="my-5 space-y-3 text-center">
+                                <div class="bg-white text-navy-900 rounded-xl px-3 py-2 shadow-md mx-auto max-w-[165px]">
+                                    <p class="text-[11px] font-black tracking-tight">(주)아준스틸</p>
+                                    <p class="text-[8px] font-bold text-slate-500 tracking-wider">AJUN STEEL CO., LTD.</p>
+                                </div>
+                                <p class="text-sm font-extrabold leading-snug">
+                                    신뢰할 수 있는<br>
+                                    <span class="text-sky-400">철강 파트너</span>
+                                </p>
+                                <div class="grid grid-cols-2 gap-1.5 text-[9px] text-left pt-1">
+                                    <div class="bg-white/10 rounded-lg p-1.5 border border-sky-400/30">
+                                        <p class="text-sky-300 font-extrabold">100%</p>
+                                        <p class="text-slate-200 text-[8px]">밀시트 정품</p>
+                                    </div>
+                                    <div class="bg-white/10 rounded-lg p-1.5 border border-sky-400/30">
+                                        <p class="text-sky-300 font-extrabold">8대 강종</p>
+                                        <p class="text-slate-200 text-[8px]">핵심 취급품목</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="openVideoModal('ajun')" class="w-full py-2.5 px-3 rounded-xl bg-royal-600 hover:bg-royal-500 text-white font-bold text-xs shadow-lg transition-all flex items-center justify-center space-x-1.5">
+                                <i class="fa-solid fa-play"></i>
+                                <span>브랜드 동영상 재생</span>
+                            </button>
+                        </div>
+
+                        <!-- 우측 상세 설명 및 구성 스토리보드 -->
+                        <div class="p-6 sm:p-7 flex flex-col justify-between flex-1">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                                    <span class="px-2.5 py-0.5 rounded-md bg-blue-50 text-royal-700 text-xs font-bold">철강 B2B · 기업 브랜드 쇼츠</span>
+                                    <span class="text-xs text-slate-400 font-medium">15초 모션그래픽</span>
+                                </div>
+                                <h4 class="text-xl font-extrabold text-navy-900">㈜아준스틸 기업 브랜드 동영상</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                                    “신뢰할 수 있는 철강 파트너, 고객의 가치를 창조하는 기업”을 슬로건으로 국내 메이저 제강사 정품 유통망과 8대 핵심 취급 강종을 역동적인 모션 UI로 담아낸 B2B 홍보 영상입니다.
+                                </p>
+
+                                <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs">
+                                    <p class="font-bold text-navy-900">주요 영상 구성 하이라이트</p>
+                                    <ul class="space-y-1.5 text-slate-600">
+                                        <li class="flex items-start space-x-2">
+                                            <span class="text-royal-600 font-bold">01</span>
+                                            <span>국내 메이저 제강사(POSCO · 현대제철 · KG스틸) 정품 자재 유통 네트워크</span>
+                                        </li>
+                                        <li class="flex items-start space-x-2">
+                                            <span class="text-royal-600 font-bold">02</span>
+                                            <span>8대 핵심 취급품목(CR · GI · 전기강판 · 알코트 · EGI · PO · SUS · PIPE) 쇼케이스</span>
+                                        </li>
+                                        <li class="flex items-start space-x-2">
+                                            <span class="text-royal-600 font-bold">03</span>
+                                            <span>100% 밀시트 정품 · 당일 신속 견적/가공 · 전국 직배송 물류 네트워크 강조</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                                <button type="button" onclick="openVideoModal('ajun')" class="inline-flex items-center text-xs font-extrabold text-royal-600 hover:text-royal-700">
+                                    <i class="fa-solid fa-circle-play mr-1.5 text-sm"></i>
+                                    <span>영상 미리보기 & 스토리보드</span>
+                                </button>
+                                <a href="https://ajunsteel.netlify.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-semibold text-slate-500 hover:text-navy-900">
+                                    <span>ajunsteel.netlify.app</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 브랜드 동영상 2: 제온스(zeons) 부동산 통합 운영관리 플랫폼 -->
+                    <div class="bg-white rounded-3xl border border-slate-200/90 shadow-soft overflow-hidden flex flex-col sm:flex-row">
+                        <!-- 좌측 9:16 모바일 프리뷰 프레임 -->
+                        <div class="sm:w-56 bg-gradient-to-b from-[#071326] via-[#0C213E] to-[#08172E] p-5 text-white flex flex-col justify-between relative shrink-0 select-none">
+                            <div class="flex items-center justify-between text-[10px] text-slate-300">
+                                <span class="px-2 py-0.5 rounded bg-amber-500/20 text-gold-400 font-bold">9:16 PROMO</span>
+                                <span class="text-sky-300 font-semibold">00:32</span>
+                            </div>
+
+                            <!-- 미니 모션 그래픽 비주얼 -->
+                            <div class="my-5 space-y-3 text-center">
+                                <div class="bg-navy-900/90 border border-sky-400/30 rounded-xl px-3 py-2 shadow-md mx-auto max-w-[165px]">
+                                    <p class="text-[11px] font-black tracking-tight text-sky-400">[ ] zeons <span class="text-white font-semibold">ezREMS</span></p>
+                                    <p class="text-[8px] text-amber-300 font-semibold mt-0.5">부동산 통합 운영관리 플랫폼</p>
+                                </div>
+                                <p class="text-xs font-extrabold leading-snug">
+                                    임대관리에서 자산관리까지<br>
+                                    <span class="text-sky-400">AI 기반 무결점 PMS</span>
+                                </p>
+                                <div class="grid grid-cols-2 gap-1.5 text-[9px] text-left pt-1">
+                                    <div class="bg-white/10 rounded-lg p-1.5 border border-amber-400/30">
+                                        <p class="text-gold-400 font-extrabold">220+ / 5.5만</p>
+                                        <p class="text-slate-200 text-[8px]">관리자산·세대수</p>
+                                    </div>
+                                    <div class="bg-white/10 rounded-lg p-1.5 border border-amber-400/30">
+                                        <p class="text-gold-400 font-extrabold">₩650억+ · 98%</p>
+                                        <p class="text-slate-200 text-[8px]">월청구·자동회수율</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="openVideoModal('zeons')" class="w-full py-2.5 px-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs shadow-lg transition-all flex items-center justify-center space-x-1.5">
+                                <i class="fa-solid fa-play"></i>
+                                <span>브랜드 동영상 재생</span>
+                            </button>
+                        </div>
+
+                        <!-- 우측 상세 설명 및 구성 스토리보드 -->
+                        <div class="p-6 sm:p-7 flex flex-col justify-between flex-1">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                                    <span class="px-2.5 py-0.5 rounded-md bg-amber-50 text-gold-700 text-xs font-bold">프롭테크 · PMS/자산관리 홍보영상</span>
+                                    <span class="text-xs text-slate-400 font-medium">32초 솔루션 프로모션</span>
+                                </div>
+                                <h4 class="text-xl font-extrabold text-navy-900">제온스(zeons) 부동산 통합 운영관리 플랫폼</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                                    빌딩·상가·오피스텔 건물주와 자산운용사, 관리사무소를 위한 AI 기반 부동산 통합 운영관리 플랫폼(ezREMS)의 실시간 청구·1초 자동 수납 및 공인 클라우드 보안 역량을 시각화한 브랜드 영상입니다.
+                                </p>
+
+                                <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs">
+                                    <p class="font-bold text-navy-900">주요 영상 구성 하이라이트</p>
+                                    <ul class="space-y-1.5 text-slate-600">
+                                        <li class="flex items-start space-x-2">
+                                            <span class="text-gold-600 font-bold">01</span>
+                                            <span>AX 자산관리 실시간 청구/수납 현황 및 임대료·관리비·주차료 1초 실시간 자동 수납</span>
+                                        </li>
+                                        <li class="flex items-start space-x-2">
+                                            <span class="text-gold-600 font-bold">02</span>
+                                            <span>CSAP 클라우드 표준등급 획득 · 금융기관과 대기업이 신뢰하는 무결점 PMS 보안</span>
+                                        </li>
+                                        <li class="flex items-start space-x-2">
+                                            <span class="text-gold-600 font-bold">03</span>
+                                            <span>220+ 관리 자산 · 55,000+ 전국 관리 세대 · 월 ₩650억+ 청구 규모 · 98% 자동 회수율</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                                <button type="button" onclick="openVideoModal('zeons')" class="inline-flex items-center text-xs font-extrabold text-gold-600 hover:text-gold-700">
+                                    <i class="fa-solid fa-circle-play mr-1.5 text-sm"></i>
+                                    <span>영상 미리보기 & 스토리보드</span>
+                                </button>
+                                <span class="inline-flex items-center text-xs font-semibold text-slate-500">
+                                    <span>ezREMS.com · zeons</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. 컨설팅 프로세스 (Consulting Process - 4단계) -->
+    <section id="process" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto fade-up">
+                <span class="text-royal-600 font-bold text-sm tracking-wider uppercase">CONSULTING METHODOLOGY</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2 tracking-tight">
+                    체계적인 4단계 컨설팅 & 구축 프로세스
+                </h2>
+                <p class="text-slate-600 text-base mt-3">
+                    35년 프로젝트 총괄(PM) 경험을 바탕으로 기획부터 구축, 안정화까지 실패 없는 실행 로드맵을 제공합니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-14 relative">
+                <!-- 연결선 (데스크톱 전용) -->
+                <div class="hidden lg:block absolute top-14 left-12 right-12 h-0.5 bg-gradient-to-r from-royal-200 via-royal-500 to-gold-400 z-0"></div>
+
+                <!-- STEP 01 -->
+                <div class="fade-up relative z-10 bg-slate-50 rounded-2xl p-7 border border-slate-200/80 shadow-soft hover:bg-white transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-navy-900 text-white font-extrabold text-sm flex items-center justify-center shadow-md mb-5">
+                        01
+                    </div>
+                    <span class="text-xs font-bold text-royal-600">STEP 01</span>
+                    <h3 class="text-lg font-extrabold text-navy-900 mt-1 mb-2.5">현황 진단 및 요구사항 분석</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        현업 인터뷰, 기존 IT·AI·임대관리 환경(As-Is) 정밀 진단 및 핵심 개선 과제 도출을 통해 명확한 프로젝트 목표를 수립합니다.
+                    </p>
+                </div>
+
+                <!-- STEP 02 -->
+                <div class="fade-up relative z-10 bg-slate-50 rounded-2xl p-7 border border-slate-200/80 shadow-soft hover:bg-white transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-royal-600 text-white font-extrabold text-sm flex items-center justify-center shadow-md mb-5">
+                        02
+                    </div>
+                    <span class="text-xs font-bold text-royal-600">STEP 02</span>
+                    <h3 class="text-lg font-extrabold text-navy-900 mt-1 mb-2.5">맞춤형 전략 및 아키텍처 설계</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        최적의 미래 모델(To-Be)과 데이터 표준화, AI 워크플로우, PMS 또는 기업 웹사이트 UI/UX 구조를 정교하게 설계합니다.
+                    </p>
+                </div>
+
+                <!-- STEP 03 -->
+                <div class="fade-up relative z-10 bg-slate-50 rounded-2xl p-7 border border-slate-200/80 shadow-soft hover:bg-white transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-royal-600 text-white font-extrabold text-sm flex items-center justify-center shadow-md mb-5">
+                        03
+                    </div>
+                    <span class="text-xs font-bold text-royal-600">STEP 03</span>
+                    <h3 class="text-lg font-extrabold text-navy-900 mt-1 mb-2.5">시스템 구축 및 파일럿 검증</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        맞춤형 AI(RAG)·임대관리시스템·기업 홈페이지를 개발·구축하고, 실무 데이터 기반 테스트를 거쳐 완성도를 검증합니다.
+                    </p>
+                </div>
+
+                <!-- STEP 04 -->
+                <div class="fade-up relative z-10 bg-slate-50 rounded-2xl p-7 border border-slate-200/80 shadow-soft hover:bg-white transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-500 text-white font-extrabold text-sm flex items-center justify-center shadow-md mb-5">
+                        04
+                    </div>
+                    <span class="text-xs font-bold text-gold-600">STEP 04</span>
+                    <h3 class="text-lg font-extrabold text-navy-900 mt-1 mb-2.5">안정화 및 지속 고도화</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        실무자 맞춤형 매뉴얼 및 사용자 교육을 지원하고, 오픈 이후 안정적인 유지보수와 지속적인 기능 고도화를 함께합니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. 컨설팅 문의 및 상담 신청 (Contact & Inquiry Form) -->
+    <section id="contact" class="py-20 lg:py-28 bg-slate-100 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- 좌측: 대표 컨설턴트 직통 연락처 안내 -->
+                <div class="lg:col-span-5 space-y-8 fade-up">
+                    <div>
+                        <span class="text-royal-600 font-bold text-sm tracking-wider uppercase">CONTACT YUN SYSTEM</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2 tracking-tight">
+                            프로젝트 및 무료 상담 문의
+                        </h2>
+                        <p class="text-slate-600 text-base mt-3 leading-relaxed">
+                            IT 종합 컨설팅, 사내 비즈니스 AI(e-GPT) 도입, 부동산 임대관리시스템(PMS), 기업 홈페이지 구축까지 <strong>윤규환 대표 컨설턴트</strong>가 직접 상담해 드립니다.
+                        </p>
+                    </div>
+
+                    <!-- 실제 연락처 카드 목록 -->
+                    <div class="space-y-4">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-start space-x-4">
+                            <div class="w-11 h-11 rounded-xl bg-royal-50 text-royal-600 flex items-center justify-center shrink-0 text-lg">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-400">총괄 대표 컨설턴트</p>
+                                <p class="text-base font-extrabold text-navy-900 mt-0.5">윤 규 환 <span class="text-xs font-medium text-slate-500">(YUN SYSTEM 총괄 대표 컨설턴트)</span></p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-start space-x-4">
+                            <div class="w-11 h-11 rounded-xl bg-royal-50 text-royal-600 flex items-center justify-center shrink-0 text-lg">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-400">직통 상담 전화 (휴대폰)</p>
+                                <a href="tel:010-3799-7948" class="text-lg font-extrabold text-royal-600 hover:text-royal-700 mt-0.5 inline-block">
+                                    010-3799-7948
+                                </a>
+                                <p class="text-xs text-slate-500 mt-0.5">평일 09:00 ~ 18:00 (문자 및 사전 예약 상담 가능)</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-start space-x-4">
+                            <div class="w-11 h-11 rounded-xl bg-amber-50 text-gold-600 flex items-center justify-center shrink-0 text-lg">
+                                <i class="fa-solid fa-envelope-open-text"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-400">공식 이메일 문의</p>
+                                <a href="mailto:yungh07@naver.com" class="text-base font-extrabold text-navy-900 hover:text-royal-600 mt-0.5 inline-block">
+                                    yungh07@naver.com
+                                </a>
+                                <p class="text-xs text-slate-500 mt-0.5">제안요청서(RFP) 및 프로젝트 자료 송부 가능</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 우측: 컨설팅 상담 신청 폼 -->
+                <div class="lg:col-span-7 fade-up">
+                    <div class="bg-white rounded-3xl p-7 sm:p-10 border border-slate-200 shadow-soft">
+                        <h3 class="text-xl font-extrabold text-navy-900 mb-6 flex items-center">
+                            <span class="w-2 h-6 bg-royal-600 rounded-full mr-3"></span>
+                            컨설팅 · 구축 상담 신청서 작성
+                        </h3>
+
+                        <form id="inquiry-form" class="space-y-6">
+                            <!-- 4대 문의 분야 체크박스 -->
+                            <div>
+                                <label class="block text-sm font-bold text-navy-900 mb-2.5">
+                                    문의 분야 선택 <span class="text-rose-500">*</span> <span class="text-xs font-normal text-slate-500">(복수 선택 가능)</span>
+                                </label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <label class="cursor-pointer flex items-center p-3.5 rounded-xl border border-slate-200 hover:border-royal-500 bg-slate-50/60 transition-all">
+                                        <input type="checkbox" name="category" value="IT 종합 컨설팅" class="w-4 h-4 text-royal-600 rounded focus:ring-royal-500">
+                                        <span class="ml-3 text-sm font-semibold text-slate-700">IT 종합 컨설팅</span>
+                                    </label>
+                                    <label class="cursor-pointer flex items-center p-3.5 rounded-xl border border-slate-200 hover:border-royal-500 bg-slate-50/60 transition-all">
+                                        <input type="checkbox" name="category" value="비즈니스 AI 컨설팅" class="w-4 h-4 text-royal-600 rounded focus:ring-royal-500">
+                                        <span class="ml-3 text-sm font-semibold text-slate-700">비즈니스 AI 컨설팅</span>
+                                    </label>
+                                    <label class="cursor-pointer flex items-center p-3.5 rounded-xl border border-slate-200 hover:border-royal-500 bg-slate-50/60 transition-all">
+                                        <input type="checkbox" name="category" value="부동산자산관리/임대관리시스템" class="w-4 h-4 text-royal-600 rounded focus:ring-royal-500">
+                                        <span class="ml-3 text-sm font-semibold text-slate-700">부동산자산관리 / PMS</span>
+                                    </label>
+                                    <label class="cursor-pointer flex items-center p-3.5 rounded-xl border border-slate-200 hover:border-royal-500 bg-slate-50/60 transition-all">
+                                        <input type="checkbox" name="category" value="기업 홈페이지 구축" class="w-4 h-4 text-royal-600 rounded focus:ring-royal-500">
+                                        <span class="ml-3 text-sm font-semibold text-slate-700">기업 홈페이지 구축</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- 회사명/성함 & 연락처 -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="client-name" class="block text-sm font-bold text-navy-900 mb-1.5">
+                                        회사명 / 담당자 성함 <span class="text-rose-500">*</span>
+                                    </label>
+                                    <input type="text" id="client-name" required placeholder="예: ㈜아준스틸 / 김철수 대표"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-royal-600 focus:ring-2 focus:ring-royal-500/20 outline-none text-sm transition-all">
+                                </div>
+                                <div>
+                                    <label for="client-phone" class="block text-sm font-bold text-navy-900 mb-1.5">
+                                        연락처 <span class="text-rose-500">*</span>
+                                    </label>
+                                    <input type="tel" id="client-phone" required placeholder="예: 010-1234-5678"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-royal-600 focus:ring-2 focus:ring-royal-500/20 outline-none text-sm transition-all">
+                                </div>
+                            </div>
+
+                            <!-- 이메일 -->
+                            <div>
+                                <label for="client-email" class="block text-sm font-bold text-navy-900 mb-1.5">
+                                    이메일 주소 <span class="text-rose-500">*</span>
+                                </label>
+                                <input type="email" id="client-email" required placeholder="example@company.co.kr"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-royal-600 focus:ring-2 focus:ring-royal-500/20 outline-none text-sm transition-all">
+                            </div>
+
+                            <!-- 프로젝트 개요 -->
+                            <div>
+                                <label for="project-desc" class="block text-sm font-bold text-navy-900 mb-1.5">
+                                    프로젝트 개요 및 문의 내용 <span class="text-rose-500">*</span>
+                                </label>
+                                <textarea id="project-desc" rows="4" required placeholder="IT 인프라 개선, 사내 AI 도입, 임대관리시스템 구축, 또는 기업 홈페이지 제작 희망 일정 및 내용을 자유롭게 기재해 주세요."
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-royal-600 focus:ring-2 focus:ring-royal-500/20 outline-none text-sm transition-all resize-none"></textarea>
+                            </div>
+
+                            <!-- 개인정보 동의 -->
+                            <div class="flex items-center justify-between pt-1">
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="privacy-agree" required class="w-4 h-4 text-royal-600 rounded focus:ring-royal-500">
+                                    <span class="ml-2 text-xs sm:text-sm text-slate-600">상담 진행을 위한 개인정보 수집 및 이용에 동의합니다.</span>
+                                </label>
+                            </div>
+
+                            <!-- 제출 버튼 -->
+                            <button type="submit" class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-navy-900 via-royal-700 to-royal-600 hover:from-royal-700 hover:to-royal-500 text-white font-bold text-base shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>무료 컨설팅 · 구축 상담 신청하기</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. 푸터 (Footer) -->
+    <footer class="bg-navy-950 text-slate-400 py-14 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center pb-8 border-b border-white/10 gap-6">
+                <!-- 브랜드 로고 -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-xl bg-royal-600 flex items-center justify-center text-white">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 5l8 7 8-7M12 12v8M5 19h14" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-white font-extrabold text-lg">윤시스템</span>
+                        <span class="text-gold-400 text-[10px] font-bold tracking-[0.22em] ml-2">YUN SYSTEM</span>
+                    </div>
+                </div>
+
+                <!-- 하단 퀵 링크 -->
+                <div class="flex flex-wrap gap-6 text-sm">
+                    <a href="#leader" class="hover:text-white transition-colors">대표 프로파일</a>
+                    <a href="#business" class="hover:text-white transition-colors">4대 핵심사업</a>
+                    <a href="#simulator" class="hover:text-white transition-colors">솔루션 가이드</a>
+                    <a href="#trackrecord" class="hover:text-white transition-colors">35년 트랙레코드</a>
+                    <a href="#portfolio" class="hover:text-white transition-colors">웹 구축 실적</a>
+                    <a href="#contact" class="hover:text-white transition-colors">문의하기</a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col md:flex-row justify-between items-start md:items-end text-xs leading-relaxed gap-4">
+                <div class="space-y-1">
+                    <p class="text-gold-400 font-bold">고객의 가치를 창조하는 기업, 윤시스템 (YUN SYSTEM)</p>
+                    <p class="text-slate-300 font-semibold">대표: 윤규환 (정보처리기사 · 부동산자산관리사 · 35년 IT/AI 총괄)</p>
+                    <p>주요사업: IT종합컨설팅 · 비즈니스AI(e-GPT)컨설팅 · 부동산자산관리 및 임대관리시스템(PMS) · 기업 홈페이지·브랜드 동영상 구축</p>
+                    <p>TEL: 010-3799-7948 | E-MAIL: yungh07@naver.com</p>
+                </div>
+                <p class="text-slate-500">
+                    &copy; 2026 YUN SYSTEM. All Rights Reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 브랜드 동영상 플레이어 & 인터랙티브 스토리보드 모달 -->
+    <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/85 backdrop-blur-md p-4">
+        <div class="bg-navy-900 text-white rounded-3xl max-w-3xl w-full border border-white/15 shadow-2xl overflow-hidden">
+            <!-- 모달 헤더 -->
+            <div class="px-6 py-4 bg-navy-950 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center space-x-2.5">
+                    <span id="vm-badge" class="px-2.5 py-0.5 rounded bg-royal-600 text-white text-[11px] font-bold">BRAND VIDEO</span>
+                    <h3 id="vm-title" class="text-base sm:text-lg font-extrabold text-white">브랜드 동영상</h3>
+                </div>
+                <button type="button" onclick="closeVideoModal()" aria-label="닫기" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- 모달 본문: 좌측 9:16 플레이어 / 우측 씬(Scene) 타임라인 -->
+            <div class="p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <!-- 9:16 모바일 스크린 프레임 -->
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="w-full max-w-[260px] aspect-[9/16] rounded-2xl bg-[#061020] border-2 border-white/15 shadow-2xl overflow-hidden relative flex flex-col justify-between">
+                        <!-- 실제 MP4 파일이 같은 경로에 있을 경우 재생되는 HTML5 Video -->
+                        <video id="vm-video-el" class="hidden w-full h-full object-cover" controls playsinline></video>
+
+                        <!-- 독립 HTML 환경에서도 생생하게 구동되는 인터랙티브 모션 스토리보드 플레이어 -->
+                        <div id="vm-storyboard-stage" class="w-full h-full p-5 flex flex-col justify-between bg-gradient-to-b from-[#07152B] via-[#0B2242] to-[#061121] relative">
+                            <div class="flex items-center justify-between text-[10px] text-slate-300">
+                                <span id="vm-scene-step" class="px-2 py-0.5 rounded bg-white/10 font-bold text-gold-400">SCENE 1 / 5</span>
+                                <span id="vm-scene-time" class="font-mono text-sky-300">00:00</span>
+                            </div>
+
+                            <div id="vm-scene-content" class="my-auto text-center space-y-3 transition-all duration-300">
+                                <!-- JS 동적 렌더링 -->
+                            </div>
+
+                            <!-- 하단 재생 컨트롤 바 -->
+                            <div class="space-y-2 pt-3 border-t border-white/10">
+                                <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+                                    <div id="vm-progress-bar" class="h-full bg-gradient-to-r from-sky-400 to-gold-400 transition-all duration-300" style="width: 20%"></div>
+                                </div>
+                                <div class="flex items-center justify-between text-xs">
+                                    <button type="button" onclick="prevVideoScene()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200">
+                                        <i class="fa-solid fa-backward-step"></i>
+                                    </button>
+                                    <button type="button" id="vm-play-toggle" onclick="toggleVideoAutoplay()" class="px-3.5 py-1 rounded-lg bg-royal-600 hover:bg-royal-500 text-white font-bold text-[11px] flex items-center space-x-1">
+                                        <i class="fa-solid fa-pause"></i>
+                                        <span>자동재생 중</span>
+                                    </button>
+                                    <button type="button" onclick="nextVideoScene()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200">
+                                        <i class="fa-solid fa-forward-step"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 우측 씬 목록 및 제작 문의 안내 -->
+                <div class="md:col-span-7 space-y-4">
+                    <div>
+                        <p class="text-xs font-bold text-gold-400 uppercase tracking-wider">VIDEO SCENE BREAKDOWN</p>
+                        <p id="vm-subtitle" class="text-sm text-slate-300 mt-1 leading-relaxed"></p>
+                    </div>
+
+                    <div id="vm-scene-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                        <!-- JS 동적 렌더링 -->
+                    </div>
+
+                    <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                        <a id="vm-external-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-bold text-sky-300 hover:text-sky-200">
+                            <i class="fa-solid fa-globe mr-1.5"></i>
+                            <span id="vm-external-label">관련 웹사이트 바로가기</span>
+                        </a>
+                        <a href="#contact" onclick="closeVideoModal(); preselectInquiry('기업 홈페이지 구축');" class="inline-flex items-center px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs transition-colors">
+                            <span>우리 기업 브랜드 동영상 제작 문의</span>
+                            <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 커스텀 접수 확인 / 알림 모달 (alert 대체) -->
+    <div id="feedback-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border border-slate-100 text-center transform transition-all">
+            <div id="modal-icon-wrap" class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-5">
+                <i id="modal-icon" class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 id="modal-title" class="text-xl font-extrabold text-navy-900">상담 신청이 정상 접수되었습니다</h3>
+            <p id="modal-message" class="text-slate-600 text-sm mt-3 leading-relaxed">
+                YUN SYSTEM 윤규환 대표 컨설턴트가 기재해 주신 내용을 검토한 후 신속히 연락드리겠습니다.
+            </p>
+            <div id="modal-summary" class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-left text-xs text-slate-600 space-y-1">
+                <!-- 접수 요약 내용 -->
+            </div>
+            <button onclick="closeModal()" class="mt-6 w-full py-3.5 rounded-xl bg-navy-900 hover:bg-royal-600 text-white font-bold text-sm transition-colors">
+                확인
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript 인터랙션 로직 -->
+    <script>
+        // 1. 모바일 메뉴 토글
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. 스크롤 등장 애니메이션 (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -40px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // 3. 인터랙티브 4대 분야 시뮬레이터 데이터 및 전환 로직
+        const simulatorData = {
+            it: {
+                badge: 'ENTERPRISE IT ARCHITECTURE',
+                duration: '표준 컨설팅 기간: 4 ~ 8주',
+                title: '전사 IT 인프라(ERP · SCM/WMS · AWS · 보안) 고도화 컨설팅',
+                desc: '35년 리테일·물류·기간계 시스템 총괄 PM 노하우를 바탕으로 기준정보 표준화, 인사/급여/회계 ERP, 물류 SCM/WMS 연동 및 AWS 클라우드·정보보안(CISO) 체계를 통합 설계합니다.',
+                categoryName: 'IT 종합 컨설팅',
+                reference: '㈜SYS리테일 전사 ERP·인사급여·그룹웨어 통합, IDC 이전 및 AWS 클라우드 이관, 물류센터 WMS·3PL·SCM 연동 프로젝트 총괄',
+                deliverables: [
+                    '현행 IT 인프라 · 보안 취약점(CISO) 정밀 진단서',
+                    '기준정보 표준화 및 ERP·그룹웨어 통합 설계서',
+                    '물류 SCM · WMS · 커머스 시스템 연동 아키텍처',
+                    'AWS 클라우드 이관 로드맵 및 운영 표준 가이드'
+                ],
+                metrics: [
+                    { label: '인프라 유지보수 및 클라우드 운영 비용 절감', value: '35%', width: '80%', color: 'from-blue-500 to-cyan-400' },
+                    { label: 'ERP·물류·영업 부서 간 데이터 실시간 연동률', value: '99%', width: '94%', color: 'from-royal-500 to-blue-400' },
+                    { label: '시스템 가용성 및 정보보안 컴플라이언스 수준', value: '99.9%', width: '97%', color: 'from-emerald-500 to-teal-400' }
+                ]
+            },
+            ai: {
+                badge: 'ENTERPRISE e-GPT & RAG AI',
+                duration: '표준 구축 기간: 3 ~ 6주',
+                title: '사내 지식정보 RAG · VectorDB 기반 맞춤형 비즈니스 AI 구축',
+                desc: '업계 최초 사내 지식정보 AI 서비스(e-GPT) 구축 경험을 바탕으로, 기업의 상품 스펙·업무 매뉴얼·상담 데이터를 안전하게 학습한 지능형 AI 챗봇 및 RPA 자동화를 구현합니다.',
+                categoryName: '비즈니스 AI 컨설팅',
+                reference: '업계 최초 e-GPT AI 서비스 풀스택 구축(LangChain·VectorDB·AWS EC2), 멤버십 App AI 챗봇 연동, 생성형 AI 지능형 판매상담 특허출원',
+                deliverables: [
+                    '사내 지식·상품 데이터 전처리 및 VectorDB 구축',
+                    'LangChain 기반 맞춤형 RAG 검색 · LLM 챗봇 구현',
+                    '기존 그룹웨어·모바일 App·상담 시스템 API 연동',
+                    '현장 마케팅·영업 상담 프롬프트 실무 가이드'
+                ],
+                metrics: [
+                    { label: '사내 문서·상품 스펙 검색 및 상담 응대 시간 단축', value: '70%', width: '89%', color: 'from-indigo-500 to-blue-400' },
+                    { label: '반복 행정 및 데이터 처리(RPA+AI) 자동화율', value: '78%', width: '91%', color: 'from-royal-500 to-sky-400' },
+                    { label: '현장 영업·고객센터(CTI) 상담 정확도 및 생산성 향상', value: '62%', width: '84%', color: 'from-gold-500 to-amber-300' }
+                ]
+            },
+            pms: {
+                badge: 'REAL ESTATE PM & PMS SYSTEM',
+                duration: '표준 구축 기간: 4 ~ 10주',
+                title: '부동산자산관리사(PM) 기반 임대관리시스템(PMS) 통합 구축',
+                desc: '부동산자산관리사 자격과 대형 상업시설 임대수익 관리시스템 개발·운영 실무를 결합하여 임대차 계약, 월 임대료·관리비·주차료 자동 청구/수납, 회계 정산을 완벽히 디지털화합니다.',
+                categoryName: '부동산자산관리/임대관리시스템',
+                reference: '전자랜드 전국 입점사 부동산 계약관리, 주차관리 시스템, 월 임대료·관리비·주차료 청구/수납 관리 시스템 개발 및 운영',
+                deliverables: [
+                    '보유 부동산 자산 수익률(NOI) 및 공실 개선 분석서',
+                    '임대차 계약·보증금·전대 관리 PMS 프로세스 설계',
+                    '월 임대료·관리비·주차료 자동 청구/가상계좌 수납 연동',
+                    'ERP 회계 전표·세금계산서 자동 발행 및 시설(FM) 관리'
+                ],
+                metrics: [
+                    { label: '임대료·관리비·주차료 청구 및 미납 정산 공수 절감', value: '85%', width: '93%', color: 'from-gold-500 to-amber-300' },
+                    { label: '데이터 기반 선제적 계약 갱신 및 공실률 개선', value: '45%', width: '78%', color: 'from-emerald-500 to-lime-400' },
+                    { label: '회계 정산 자동화 및 자산 운영 투명성 향상', value: '95%', width: '95%', color: 'from-blue-500 to-indigo-400' }
+                ]
+            },
+            web: {
+                badge: 'CORPORATE WEB & DIGITAL BRANDING',
+                duration: '표준 구축 기간: 2 ~ 4주',
+                title: '고신뢰 반응형 기업 홈페이지 · 모바일 명함 · 브랜드 동영상 구축',
+                desc: '제조·건설·중장비·유통·서비스 기업의 대외 신뢰도를 높이는 반응형 공식 홈페이지와 온라인 견적/상담, 디지털 모바일 명함 및 브랜드 홍보 동영상을 원스톱으로 구축합니다.',
+                categoryName: '기업 홈페이지 구축',
+                reference: '㈜아준스틸, ㈜신진개발, ㈜에스엠피플스, ㈜청림글로비즈, ㈜대호크레인, 명품홈클리닝 등 다수 기업 홈페이지 구축',
+                deliverables: [
+                    '기업 맞춤형 기획안 및 반응형 UI/UX 디자인 시안',
+                    'PC·태블릿·모바일 완벽 호환 공식 웹사이트 개발',
+                    '임직원 디지털 모바일 명함 및 브랜드 홍보 동영상 제작',
+                    '도메인·클라우드 호스팅·SSL 보안인증 및 SEO 세팅'
+                ],
+                metrics: [
+                    { label: '모바일·태블릿·PC 크로스 디바이스 반응형 호환성', value: '100%', width: '98%', color: 'from-emerald-500 to-teal-400' },
+                    { label: '온라인 신규 B2B 거래처 및 고객 상담 유입 증가', value: '60%', width: '83%', color: 'from-royal-500 to-cyan-400' },
+                    { label: '기획부터 오픈까지 신속 구축 리드타임 단축', value: '50%', width: '85%', color: 'from-gold-500 to-amber-300' }
+                ]
+            }
+        };
+
+        function switchSimulator(key) {
+            const data = simulatorData[key];
+            if (!data) return;
+
+            // 탭 스타일 업데이트
+            document.querySelectorAll('.sim-tab').forEach(btn => {
+                btn.classList.remove('bg-royal-600', 'text-white', 'shadow-glow', 'border-royal-400');
+                btn.classList.add('bg-navy-800', 'text-slate-300', 'border-white/10');
+            });
+            const activeBtn = document.getElementById(`tab-${key}`);
+            activeBtn.classList.remove('bg-navy-800', 'text-slate-300', 'border-white/10');
+            activeBtn.classList.add('bg-royal-600', 'text-white', 'shadow-glow', 'border-royal-400');
+
+            // 패널 내용 업데이트
+            document.getElementById('sim-badge').textContent = data.badge;
+            document.getElementById('sim-duration').innerHTML = `<i class="fa-regular fa-clock mr-1"></i>${data.duration}`;
+            document.getElementById('sim-title').textContent = data.title;
+            document.getElementById('sim-desc').textContent = data.desc;
+            document.getElementById('sim-reference').textContent = data.reference;
+
+            // 산출물 렌더링
+            const deliverablesEl = document.getElementById('sim-deliverables');
+            deliverablesEl.innerHTML = data.deliverables.map(item => `
+                <div class="flex items-start space-x-2.5 bg-navy-800/80 p-3 rounded-xl border border-white/5">
+                    <i class="fa-solid fa-check text-gold-400 mt-1 text-xs"></i>
+                    <span class="text-xs sm:text-sm leading-snug">${item}</span>
+                </div>
+            `).join('');
+
+            // 지표 렌더링
+            const metricsEl = document.getElementById('sim-metrics');
+            metricsEl.innerHTML = data.metrics.map(m => `
+                <div class="bg-navy-900/90 p-5 rounded-2xl border border-white/10">
+                    <div class="flex justify-between items-end mb-2.5">
+                        <span class="text-xs sm:text-sm text-slate-300 font-medium pr-2">${m.label}</span>
+                        <span class="text-xl sm:text-2xl font-extrabold text-white shrink-0">${m.value}</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r ${m.color} rounded-full transition-all duration-700" style="width: ${m.width}"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            // CTA 버튼 연결
+            const ctaBtn = document.getElementById('sim-cta');
+            ctaBtn.setAttribute('onclick', `preselectInquiry('${data.categoryName}')`);
+        }
+
+        // 초기 시뮬레이터 로드
+        switchSimulator('it');
+
+        // 사업영역 카드 클릭 시 시뮬레이터로 스크롤 및 탭 전환
+        function selectSimulatorAndScroll(key) {
+            switchSimulator(key);
+            document.getElementById('simulator').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 시뮬레이터/포트폴리오 CTA 클릭 시 문의 폼 해당 분야 자동 체크
+        function preselectInquiry(categoryValue) {
+            const checkboxes = document.querySelectorAll('input[name="category"]');
+            checkboxes.forEach(cb => {
+                if (cb.value === categoryValue) {
+                    cb.checked = true;
+                }
+            });
+        }
+
+        // 4. 상담 신청 폼 제출 및 커스텀 모달 처리
+        const inquiryForm = document.getElementById('inquiry-form');
+        const feedbackModal = document.getElementById('feedback-modal');
+
+        inquiryForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const checkedCategories = Array.from(document.querySelectorAll('input[name="category"]:checked'))
+                .map(cb => cb.value);
+
+            const clientName = document.getElementById('client-name').value.trim();
+            const clientPhone = document.getElementById('client-phone').value.trim();
+            const clientEmail = document.getElementById('client-email').value.trim();
+
+            if (checkedCategories.length === 0) {
+                showModal(
+                    'warning',
+                    '문의 분야를 선택해 주세요',
+                    '원활한 상담 진행을 위해 최소 1개 이상의 문의 분야를 선택해 주시기 바랍니다.',
+                    ''
+                );
+                return;
+            }
+
+            const summaryHtml = `
+                <p><strong class="text-navy-900">신청자:</strong> ${escapeHtml(clientName)}</p>
+                <p><strong class="text-navy-900">연락처:</strong> ${escapeHtml(clientPhone)} / ${escapeHtml(clientEmail)}</p>
+                <p><strong class="text-navy-900">선택 분야:</strong> ${escapeHtml(checkedCategories.join(', '))}</p>
+                <p><strong class="text-navy-900">담당 컨설턴트:</strong> 윤규환 대표 (010-3799-7948)</p>
+            `;
+
+            showModal(
+                'success',
+                '상담 신청이 정상 접수되었습니다',
+                'YUN SYSTEM 윤규환 대표 컨설턴트가 기재해 주신 내용을 검토한 후, 신속히 연락드리겠습니다.',
+                summaryHtml
+            );
+
+            inquiryForm.reset();
+        });
+
+        function showModal(type, title, message, summaryHtml) {
+            const iconWrap = document.getElementById('modal-icon-wrap');
+            const icon = document.getElementById('modal-icon');
+            const titleEl = document.getElementById('modal-title');
+            const msgEl = document.getElementById('modal-message');
+            const summaryEl = document.getElementById('modal-summary');
+
+            if (type === 'warning') {
+                iconWrap.className = 'w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl mx-auto mb-5';
+                icon.className = 'fa-solid fa-circle-exclamation';
+            } else {
+                iconWrap.className = 'w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-5';
+                icon.className = 'fa-solid fa-circle-check';
+            }
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+
+            if (summaryHtml) {
+                summaryEl.innerHTML = summaryHtml;
+                summaryEl.classList.remove('hidden');
+            } else {
+                summaryEl.classList.add('hidden');
+            }
+
+            feedbackModal.classList.remove('hidden');
+            feedbackModal.classList.add('flex');
+        }
+
+        function closeModal() {
+            feedbackModal.classList.add('hidden');
+            feedbackModal.classList.remove('flex');
+        }
+
+        feedbackModal.addEventListener('click', (e) => {
+            if (e.target === feedbackModal) {
+                closeModal();
+            }
+        });
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // 5. 브랜드 동영상 플레이어 & 모션 스토리보드 모달 로직
+        const brandVideos = {
+            ajun: {
+                badge: '철강 B2B · 브랜드 쇼츠 (15초)',
+                title: '㈜아준스틸 기업 브랜드 동영상',
+                subtitle: '고객의 가치를 창조하는 철강 파트너 ㈜아준스틸의 메이저 제강사 유통 네트워크와 8대 핵심 취급 강종을 압축 전달하는 모션 브랜드 영상입니다.',
+                src: 'video_1.mp4',
+                linkUrl: 'https://ajunsteel.netlify.app',
+                linkLabel: 'ajunsteel.netlify.app 방문하기',
+                scenes: [
+                    {
+                        time: '00:00 ~ 00:02',
+                        label: '오프닝 브랜드 아이덴티티',
+                        html: `
+                            <div class="bg-white text-navy-900 rounded-xl px-4 py-2.5 shadow-lg mx-auto">
+                                <p class="text-sm font-black">(주)아준스틸</p>
+                                <p class="text-[9px] font-bold text-slate-500">AJUN STEEL CO., LTD.</p>
+                            </div>
+                            <p class="text-lg font-extrabold leading-tight pt-2">신뢰할 수 있는<br><span class="text-sky-400">철강 파트너</span></p>
+                        `
+                    },
+                    {
+                        time: '00:03 ~ 00:05',
+                        label: '국내 메이저 제강사 정품 유통 네트워크',
+                        html: `
+                            <p class="text-xs font-extrabold text-sky-300">국내 메이저 제강사<br><span class="text-white text-sm">정품 자재 유통 네트워크</span></p>
+                            <div class="space-y-1.5 text-left text-[10px]">
+                                <div class="p-2 rounded-lg bg-white/10 border border-white/10"><strong class="text-sky-300">POSCO</strong> · 포스코 정품 철강 공급 (CR·GI·PO·전기강판)</div>
+                                <div class="p-2 rounded-lg bg-white/10 border border-white/10"><strong class="text-blue-300">HYUNDAI STEEL</strong> · 현대제철 정품 규격재</div>
+                                <div class="p-2 rounded-lg bg-white/10 border border-sky-400/50"><strong class="text-amber-300">KG STEEL</strong> · KG스틸 도금재 전문 (EGI·알코트)</div>
+                            </div>
+                        `
+                    },
+                    {
+                        time: '00:06 ~ 00:09',
+                        label: '8대 핵심 취급품목 (CR · GI · 전기강판 · 알코트)',
+                        html: `
+                            <p class="text-sm font-extrabold text-white">8대 핵심 취급품목</p>
+                            <div class="grid grid-cols-2 gap-1.5 text-[10px] text-left">
+                                <div class="p-2 rounded-lg bg-sky-500/15 border border-sky-400/40"><strong class="text-sky-300">01 CR</strong><br><span class="text-[9px] text-slate-300">냉연강판 (0.3~3.2T)</span></div>
+                                <div class="p-2 rounded-lg bg-sky-500/15 border border-sky-400/40"><strong class="text-sky-300">02 GI</strong><br><span class="text-[9px] text-slate-300">용융아연도금 (0.4~3.2T)</span></div>
+                                <div class="p-2 rounded-lg bg-white/10 border border-white/10"><strong class="text-white">05 전기강판</strong><br><span class="text-[9px] text-slate-300">규소강판 (변압기·모터)</span></div>
+                                <div class="p-2 rounded-lg bg-white/10 border border-white/10"><strong class="text-white">06 알코트</strong><br><span class="text-[9px] text-slate-300">알루미늄 도금강판</span></div>
+                            </div>
+                        `
+                    },
+                    {
+                        time: '00:10 ~ 00:12',
+                        label: '핵심 경쟁력 4대 지표 (100% 정품 · 당일 견적 · 전국 직배송)',
+                        html: `
+                            <div class="grid grid-cols-2 gap-2.5 text-center">
+                                <div class="p-2.5 rounded-xl bg-royal-600/30 border border-sky-400/30">
+                                    <p class="text-base font-black text-white">100%</p>
+                                    <p class="text-[9px] text-sky-200 mt-0.5">밀시트 정품</p>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-royal-600/30 border border-sky-400/30">
+                                    <p class="text-base font-black text-white">8대</p>
+                                    <p class="text-[9px] text-sky-200 mt-0.5">핵심 취급 강종</p>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-royal-600/30 border border-sky-400/30">
+                                    <p class="text-base font-black text-gold-400">당일</p>
+                                    <p class="text-[9px] text-sky-200 mt-0.5">신속 견적·가공</p>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-royal-600/30 border border-sky-400/30">
+                                    <p class="text-base font-black text-gold-400">전국</p>
+                                    <p class="text-[9px] text-sky-200 mt-0.5">직배송 물류망</p>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        time: '00:13 ~ 00:15',
+                        label: '엔딩 슬로건: 고객의 가치를 창조하는 기업',
+                        html: `
+                            <div class="bg-white text-navy-900 rounded-xl px-4 py-2.5 shadow-lg mx-auto">
+                                <p class="text-sm font-black">(주)아준스틸</p>
+                                <p class="text-[9px] font-bold text-slate-500">AJUN STEEL CO., LTD.</p>
+                            </div>
+                            <p class="text-xs font-bold text-gold-400 pt-2">고객의 가치를 창조하는 기업</p>
+                            <span class="inline-block px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-[10px] font-bold text-sky-300">ajunsteel.netlify.app</span>
+                        `
+                    }
+                ]
+            },
+            zeons: {
+                badge: '프롭테크 · PMS 홍보영상 (32초)',
+                title: '제온스(zeons) 부동산 통합 운영관리 플랫폼',
+                subtitle: '임대관리에서 자산관리까지, AI 기반 실시간 청구·1초 자동 수납 및 공인 클라우드 보안을 갖춘 무결점 PMS(ezREMS) 브랜드 영상입니다.',
+                src: 'video_2.mp4',
+                linkUrl: '#contact',
+                linkLabel: 'ezREMS · 임대관리시스템(PMS) 도입 상담하기',
+                scenes: [
+                    {
+                        time: '00:00 ~ 00:05',
+                        label: '플랫폼 비전: AI 기반 부동산 통합 운영관리',
+                        html: `
+                            <p class="text-xs font-extrabold text-sky-400">[ ] zeons · ezREMS.com</p>
+                            <p class="text-sm font-extrabold leading-snug pt-1">
+                                임대관리에서 자산관리까지,<br>
+                                <span class="text-sky-400">AI를 기반으로</span> 성공 투자를 위한<br>
+                                귀하의 동반자가 되겠습니다.
+                            </p>
+                            <p class="text-[10px] text-amber-300 font-semibold pt-1">부동산 통합 운영관리 플랫폼 · ezREMS</p>
+                        `
+                    },
+                    {
+                        time: '00:06 ~ 00:11',
+                        label: '대상 고객 & 수기/엑셀 관리 한계 극복',
+                        html: `
+                            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-gold-400 text-[10px] font-bold">이런 분들께 추천합니다</span>
+                            <div class="text-left text-[10px] space-y-1.5 bg-white/10 p-3 rounded-xl border border-white/10">
+                                <p>• 빌딩 · 상가 · 오피스텔 보유 건물주</p>
+                                <p>• 임대관리를 위탁하고 싶은 개인 / 법인</p>
+                                <p>• 효율적 자산관리가 필요한 부동산 투자자</p>
+                                <p>• 전문 임대관리 시스템이 필요한 공인중개사</p>
+                            </div>
+                            <p class="text-[11px] font-bold text-sky-300">엑셀과 수기 관리의 한계를 벗어나십시오.</p>
+                        `
+                    },
+                    {
+                        time: '00:12 ~ 00:19',
+                        label: 'AX 자산관리 & 금융 수납 1초 실시간 자동화',
+                        html: `
+                            <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px] font-bold">금융 수납 자동화</span>
+                            <p class="text-sm font-extrabold leading-snug">
+                                임대료와 관리비, 주차료,<br>
+                                <span class="text-gold-400">1초 실시간 자동</span><br>
+                                수납처리로 완결하십시오
+                            </p>
+                            <div class="p-2.5 rounded-xl bg-white text-navy-900 text-[10px] font-bold">
+                                실시간 청구/수납 현황 · 모바일 청구서 자동 발송
+                            </div>
+                        `
+                    },
+                    {
+                        time: '00:20 ~ 00:25',
+                        label: 'CSAP 클라우드 표준등급 획득 · 공인 클라우드 보안',
+                        html: `
+                            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">공인 클라우드 보안</span>
+                            <p class="text-sm font-extrabold leading-snug">
+                                CSAP 클라우드 표준등급 획득,<br>
+                                <span class="text-sky-400">금융기관과 대기업이 신뢰하는</span><br>
+                                무결점 PMS
+                            </p>
+                            <p class="text-[10px] text-slate-300">LG CNS · 롯데건설 · KT estate · 신세계프라퍼티 등 파트너십</p>
+                        `
+                    },
+                    {
+                        time: '00:26 ~ 00:32',
+                        label: '검증된 운영 실적: 220+ 자산 · 55,000+ 세대 · 98% 회수율',
+                        html: `
+                            <div class="grid grid-cols-2 gap-2 text-center">
+                                <div class="p-2.5 rounded-xl bg-white/10 border border-amber-400/30">
+                                    <p class="text-base font-black text-white">220+</p>
+                                    <p class="text-[9px] text-slate-300">관리 자산</p>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-white/10 border border-amber-400/30">
+                                    <p class="text-base font-black text-white">55,000+</p>
+                                    <p class="text-[9px] text-slate-300">전국 관리 세대/Unit</p>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-white/10 border border-amber-400/30">
+                                    <p class="text-base font-black text-gold-400">₩650억+</p>
+                                    <p class="text-[9px] text-slate-300">월 임대료/관리비 청구</p>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-white/10 border border-amber-400/30">
+                                    <p class="text-base font-black text-emerald-400">98%</p>
+                                    <p class="text-[9px] text-slate-300">미수금 자동 회수율</p>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            }
+        };
+
+        let currentVideoKey = 'ajun';
+        let currentSceneIdx = 0;
+        let videoAutoplayTimer = null;
+        let isVideoAutoplaying = true;
+
+        function openVideoModal(key) {
+            currentVideoKey = key;
+            currentSceneIdx = 0;
+            isVideoAutoplaying = true;
+
+            const videoData = brandVideos[key];
+            if (!videoData) return;
+
+            document.getElementById('vm-badge').textContent = videoData.badge;
+            document.getElementById('vm-title').textContent = videoData.title;
+            document.getElementById('vm-subtitle').textContent = videoData.subtitle;
+
+            const extLink = document.getElementById('vm-external-link');
+            const extLabel = document.getElementById('vm-external-label');
+            extLink.href = videoData.linkUrl;
+            extLabel.textContent = videoData.linkLabel;
+            if (videoData.linkUrl.startsWith('#')) {
+                extLink.removeAttribute('target');
+                extLink.onclick = function() {
+                    closeVideoModal();
+                    preselectInquiry('부동산자산관리/임대관리시스템');
+                };
+            } else {
+                extLink.setAttribute('target', '_blank');
+                extLink.onclick = null;
+            }
+
+            // 로컬 MP4 파일 로드 시도 (없으면 자동으로 인터랙티브 스토리보드 스테이지 표시)
+            const videoEl = document.getElementById('vm-video-el');
+            const stageEl = document.getElementById('vm-storyboard-stage');
+            videoEl.classList.add('hidden');
+            stageEl.classList.remove('hidden');
+            videoEl.src = videoData.src;
+            videoEl.onloadeddata = function() {
+                stageEl.classList.add('hidden');
+                videoEl.classList.remove('hidden');
+                videoEl.play().catch(() => {});
+                stopVideoAutoplayTimer();
+            };
+            videoEl.onerror = function() {
+                videoEl.classList.add('hidden');
+                stageEl.classList.remove('hidden');
+            };
+
+            renderVideoScene();
+            startVideoAutoplayTimer();
+
+            const modal = document.getElementById('video-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function renderVideoScene() {
+            const videoData = brandVideos[currentVideoKey];
+            const total = videoData.scenes.length;
+            const scene = videoData.scenes[currentSceneIdx];
+
+            document.getElementById('vm-scene-step').textContent = `SCENE ${currentSceneIdx + 1} / ${total}`;
+            document.getElementById('vm-scene-time').textContent = scene.time;
+            document.getElementById('vm-scene-content').innerHTML = scene.html;
+            document.getElementById('vm-progress-bar').style.width = `${((currentSceneIdx + 1) / total) * 100}%`;
+
+            const listEl = document.getElementById('vm-scene-list');
+            listEl.innerHTML = videoData.scenes.map((s, idx) => `
+                <button type="button" onclick="jumpToVideoScene(${idx})" class="w-full text-left p-3 rounded-xl border transition-all flex items-center justify-between ${idx === currentSceneIdx ? 'bg-royal-600/25 border-royal-400 text-white' : 'bg-navy-950/60 border-white/10 text-slate-300 hover:bg-white/5'}">
+                    <div class="flex items-center space-x-2.5">
+                        <span class="w-6 h-6 rounded-lg ${idx === currentSceneIdx ? 'bg-royal-600 text-white' : 'bg-white/10 text-slate-400'} text-xs font-bold flex items-center justify-center shrink-0">0${idx + 1}</span>
+                        <span class="text-xs font-semibold">${s.label}</span>
+                    </div>
+                    <span class="text-[11px] font-mono text-slate-400 shrink-0 ml-2">${s.time}</span>
+                </button>
+            `).join('');
+        }
+
+        function nextVideoScene() {
+            const total = brandVideos[currentVideoKey].scenes.length;
+            currentSceneIdx = (currentSceneIdx + 1) % total;
+            renderVideoScene();
+        }
+
+        function prevVideoScene() {
+            const total = brandVideos[currentVideoKey].scenes.length;
+            currentSceneIdx = (currentSceneIdx - 1 + total) % total;
+            renderVideoScene();
+        }
+
+        function jumpToVideoScene(idx) {
+            currentSceneIdx = idx;
+            renderVideoScene();
+        }
+
+        function startVideoAutoplayTimer() {
+            stopVideoAutoplayTimer();
+            isVideoAutoplaying = true;
+            updatePlayToggleUI();
+            videoAutoplayTimer = setInterval(() => {
+                nextVideoScene();
+            }, 3000);
+        }
+
+        function stopVideoAutoplayTimer() {
+            if (videoAutoplayTimer) {
+                clearInterval(videoAutoplayTimer);
+                videoAutoplayTimer = null;
+            }
+        }
+
+        function toggleVideoAutoplay() {
+            if (isVideoAutoplaying) {
+                stopVideoAutoplayTimer();
+                isVideoAutoplaying = false;
+            } else {
+                startVideoAutoplayTimer();
+            }
+            updatePlayToggleUI();
+        }
+
+        function updatePlayToggleUI() {
+            const btn = document.getElementById('vm-play-toggle');
+            if (!btn) return;
+            if (isVideoAutoplaying) {
+                btn.innerHTML = '<i class="fa-solid fa-pause"></i><span>자동재생 중</span>';
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-play"></i><span>일시정지</span>';
+            }
+        }
+
+        function closeVideoModal() {
+            stopVideoAutoplayTimer();
+            const videoEl = document.getElementById('vm-video-el');
+            if (videoEl) {
+                videoEl.pause();
+                videoEl.removeAttribute('src');
+            }
+            const modal = document.getElementById('video-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('video-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'video-modal') {
+                closeVideoModal();
+            }
+        });
+    </script>
+</body>
+</html>
