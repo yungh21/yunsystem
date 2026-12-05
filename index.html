@@ -1502,11 +1502,24 @@
                 <!-- 9:16 모바일 스크린 프레임 -->
                 <div class="md:col-span-5 flex justify-center">
                     <div class="w-full max-w-[260px] aspect-[9/16] rounded-2xl bg-[#061020] border-2 border-white/15 shadow-2xl overflow-hidden relative flex flex-col justify-between">
-                        <!-- 실제 MP4 파일이 같은 경로에 있을 경우 재생되는 HTML5 Video -->
-                        <video id="vm-video-el" class="hidden w-full h-full object-cover" controls playsinline></video>
+                        <!-- 실제 MP4 파일 재생을 위한 HTML5 Video 플레이어 (음성 출력 지원) -->
+                        <div id="vm-video-wrapper" class="w-full h-full relative flex flex-col bg-black">
+                            <video id="vm-video-el" class="w-full h-full object-contain bg-black" controls playsinline preload="metadata"></video>
+                            <!-- 상단 음성/볼륨 상태 퀵 컨트롤 바 -->
+                            <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between pointer-events-none">
+                                <span id="vm-audio-badge" class="px-2 py-0.5 rounded-md bg-emerald-500/90 text-white text-[10px] font-bold shadow flex items-center space-x-1">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                    <span>사운드 ON (100%)</span>
+                                </span>
+                                <button type="button" id="vm-mute-btn" onclick="toggleVideoMute()" class="pointer-events-auto px-2.5 py-1 rounded-md bg-navy-950/85 hover:bg-royal-600 text-white text-[10px] font-bold border border-white/20 shadow transition-colors flex items-center space-x-1">
+                                    <i id="vm-mute-icon" class="fa-solid fa-volume-high"></i>
+                                    <span id="vm-mute-text">음소거</span>
+                                </button>
+                            </div>
+                        </div>
 
-                        <!-- 독립 HTML 환경에서도 생생하게 구동되는 인터랙티브 모션 스토리보드 플레이어 -->
-                        <div id="vm-storyboard-stage" class="w-full h-full p-5 flex flex-col justify-between bg-gradient-to-b from-[#07152B] via-[#0B2242] to-[#061121] relative">
+                        <!-- MP4 파일 미탑재/오프라인 환경용 폴백(Fallback) 모션 스토리보드 플레이어 -->
+                        <div id="vm-storyboard-stage" class="hidden w-full h-full p-5 flex flex-col justify-between bg-gradient-to-b from-[#07152B] via-[#0B2242] to-[#061121] relative">
                             <div class="flex items-center justify-between text-[10px] text-slate-300">
                                 <span id="vm-scene-step" class="px-2 py-0.5 rounded bg-white/10 font-bold text-gold-400">SCENE 1 / 5</span>
                                 <span id="vm-scene-time" class="font-mono text-sky-300">00:00</span>
@@ -1518,6 +1531,9 @@
 
                             <!-- 하단 재생 컨트롤 바 -->
                             <div class="space-y-2 pt-3 border-t border-white/10">
+                                <div class="px-2 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 text-[10px] text-amber-200 text-center">
+                                    <i class="fa-solid fa-circle-info mr-1"></i>미리보기 환경: 스토리보드 모드로 재생 중
+                                </div>
                                 <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
                                     <div id="vm-progress-bar" class="h-full bg-gradient-to-r from-sky-400 to-gold-400 transition-all duration-300" style="width: 20%"></div>
                                 </div>
@@ -1856,7 +1872,8 @@
                 badge: '철강 B2B · 브랜드 쇼츠 (15초)',
                 title: '㈜아준스틸 기업 브랜드 동영상',
                 subtitle: '고객의 가치를 창조하는 철강 파트너 ㈜아준스틸의 메이저 제강사 유통 네트워크와 8대 핵심 취급 강종을 압축 전달하는 모션 브랜드 영상입니다.',
-                src: 'video_1.mp4',
+                src: '아준스틸_브랜드동영상.mp4',
+                fallbackSrc: 'video_1.mp4',
                 linkUrl: 'https://ajunsteel.netlify.app',
                 linkLabel: 'ajunsteel.netlify.app 방문하기',
                 scenes: [
@@ -1938,7 +1955,8 @@
                 badge: '프롭테크 · PMS 홍보영상 (32초)',
                 title: '제온스(zeons) 부동산 통합 운영관리 플랫폼',
                 subtitle: '임대관리에서 자산관리까지, AI 기반 실시간 청구·1초 자동 수납 및 공인 클라우드 보안을 갖춘 무결점 PMS(ezREMS) 브랜드 영상입니다.',
-                src: 'video_2.mp4',
+                src: '제온스_브랜드동영상.mp4',
+                fallbackSrc: 'video_2.mp4',
                 linkUrl: '#contact',
                 linkLabel: 'ezREMS · 임대관리시스템(PMS) 도입 상담하기',
                 scenes: [
@@ -2028,7 +2046,48 @@
         let currentVideoKey = 'ajun';
         let currentSceneIdx = 0;
         let videoAutoplayTimer = null;
+        let videoLoadTimeout = null;
         let isVideoAutoplaying = true;
+
+        function updateAudioStatusUI(videoEl) {
+            const badgeEl = document.getElementById('vm-audio-badge');
+            const iconEl = document.getElementById('vm-mute-icon');
+            const textEl = document.getElementById('vm-mute-text');
+            if (!badgeEl || !iconEl || !textEl || !videoEl) return;
+
+            if (videoEl.muted || videoEl.volume === 0) {
+                badgeEl.className = 'px-2 py-0.5 rounded-md bg-rose-500/90 text-white text-[10px] font-bold shadow flex items-center space-x-1';
+                badgeEl.innerHTML = '<i class="fa-solid fa-volume-xmark"></i><span>음소거 상태 (클릭하여 해제)</span>';
+                iconEl.className = 'fa-solid fa-volume-high';
+                textEl.textContent = '소리 켜기';
+            } else {
+                const volPercent = Math.round(videoEl.volume * 100);
+                badgeEl.className = 'px-2 py-0.5 rounded-md bg-emerald-500/90 text-white text-[10px] font-bold shadow flex items-center space-x-1';
+                badgeEl.innerHTML = `<i class="fa-solid fa-volume-high"></i><span>사운드 출력 중 (${volPercent}%)</span>`;
+                iconEl.className = 'fa-solid fa-volume-xmark';
+                textEl.textContent = '음소거';
+            }
+        }
+
+        function toggleVideoMute() {
+            const videoEl = document.getElementById('vm-video-el');
+            if (!videoEl) return;
+            videoEl.muted = !videoEl.muted;
+            if (!videoEl.muted && videoEl.volume === 0) {
+                videoEl.volume = 1.0;
+            }
+            updateAudioStatusUI(videoEl);
+        }
+
+        function switchToStoryboardFallback() {
+            clearTimeout(videoLoadTimeout);
+            const wrapperEl = document.getElementById('vm-video-wrapper');
+            const stageEl = document.getElementById('vm-storyboard-stage');
+            if (wrapperEl) wrapperEl.classList.add('hidden');
+            if (stageEl) stageEl.classList.remove('hidden');
+            renderVideoScene();
+            startVideoAutoplayTimer();
+        }
 
         function openVideoModal(key) {
             currentVideoKey = key;
@@ -2057,29 +2116,73 @@
                 extLink.onclick = null;
             }
 
-            // 로컬 MP4 파일 로드 시도 (없으면 자동으로 인터랙티브 스토리보드 스테이지 표시)
-            const videoEl = document.getElementById('vm-video-el');
-            const stageEl = document.getElementById('vm-storyboard-stage');
-            videoEl.classList.add('hidden');
-            stageEl.classList.remove('hidden');
-            videoEl.src = videoData.src;
-            videoEl.onloadeddata = function() {
-                stageEl.classList.add('hidden');
-                videoEl.classList.remove('hidden');
-                videoEl.play().catch(() => {});
-                stopVideoAutoplayTimer();
-            };
-            videoEl.onerror = function() {
-                videoEl.classList.add('hidden');
-                stageEl.classList.remove('hidden');
-            };
-
-            renderVideoScene();
-            startVideoAutoplayTimer();
-
+            // 모달 먼저 표시 후 사용자 제스처 컨텍스트 내에서 즉시 음성 활성화 및 재생 호출
             const modal = document.getElementById('video-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+
+            const wrapperEl = document.getElementById('vm-video-wrapper');
+            const videoEl = document.getElementById('vm-video-el');
+            const stageEl = document.getElementById('vm-storyboard-stage');
+
+            stopVideoAutoplayTimer();
+            clearTimeout(videoLoadTimeout);
+
+            wrapperEl.classList.remove('hidden');
+            stageEl.classList.add('hidden');
+            renderVideoScene();
+
+            let triedFallbackSrc = false;
+
+            videoEl.onloadeddata = function() {
+                clearTimeout(videoLoadTimeout);
+                wrapperEl.classList.remove('hidden');
+                stageEl.classList.add('hidden');
+            };
+
+            videoEl.onvolumechange = function() {
+                updateAudioStatusUI(videoEl);
+            };
+
+            videoEl.onerror = function() {
+                if (!triedFallbackSrc && videoData.fallbackSrc) {
+                    triedFallbackSrc = true;
+                    videoEl.src = encodeURI(videoData.fallbackSrc);
+                    videoEl.muted = false;
+                    videoEl.volume = 1.0;
+                    videoEl.load();
+                    videoEl.play().catch(() => {});
+                } else {
+                    switchToStoryboardFallback();
+                }
+            };
+
+            // 사용자 클릭 이벤트 핸들러 내부에서 한글 파일명 안전 인코딩 및 즉시 음소거 해제·최대 볼륨 재생 실행
+            videoEl.src = encodeURI(videoData.src);
+            videoEl.muted = false;
+            videoEl.defaultMuted = false;
+            videoEl.volume = 1.0;
+            updateAudioStatusUI(videoEl);
+
+            const playPromise = videoEl.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    // 재생 시작 후 한 번 더 음성 출력 상태 보장
+                    videoEl.muted = false;
+                    videoEl.volume = 1.0;
+                    updateAudioStatusUI(videoEl);
+                }).catch(() => {
+                    // 브라우저 정책으로 자동재생 차단 시 음소거 후 재생하거나 사용자 클릭 유도
+                    updateAudioStatusUI(videoEl);
+                });
+            }
+
+            // 2.5초 이내에 실제 영상 데이터가 로드되지 않으면(미리보기 환경 등) 스토리보드로 폴백
+            videoLoadTimeout = setTimeout(() => {
+                if (videoEl.readyState < 2) {
+                    switchToStoryboardFallback();
+                }
+            }, 2500);
         }
 
         function renderVideoScene() {
@@ -2159,10 +2262,12 @@
 
         function closeVideoModal() {
             stopVideoAutoplayTimer();
+            clearTimeout(videoLoadTimeout);
             const videoEl = document.getElementById('vm-video-el');
             if (videoEl) {
                 videoEl.pause();
                 videoEl.removeAttribute('src');
+                videoEl.load();
             }
             const modal = document.getElementById('video-modal');
             modal.classList.add('hidden');
